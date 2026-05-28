@@ -8,25 +8,22 @@ import java.util.*;
 
 public class LeaderboardMain implements Leaderboard {
     private int score;
-    private int points;
     private String badge;
+    private int time_spent;
+    private int user_count;
     private static final String LEADERBOARD_FILE_NAME = "leaderboard.txt";
 
     // Constructor to initialize the user progress
     public LeaderboardMain() {
         score = 0;
-        points = 0;
         badge = "Empty";
+        time_spent = 0;
+        user_count = 0;
     }
 
     // Helper method to get file that saved all user progress while preserving the path
     private File getLeaderboardFile() {
-        try {
-            File classFolder = new File(LeaderboardMain.class.getProtectionDomain().getCodeSource().getLocation().toURI());
-            return new File(classFolder, LEADERBOARD_FILE_NAME);
-        } catch (Exception e) {
-            return new File(LEADERBOARD_FILE_NAME);
-        }
+        return new File(LEADERBOARD_FILE_NAME);
     }
 
     // Currently unused
@@ -42,22 +39,19 @@ public class LeaderboardMain implements Leaderboard {
         assignBadge();
     }
 
-    // Currently unused
     @Override
-    public void addPoints(int points) {
-        this.points += points;
+    public void setTimeSpent(int time_spent) {
+        this.time_spent = time_spent;
     }
 
-    //Overloading (Currently unused)
     @Override
-    public void addPoints(int correctAnswers, int pointsPerAnswer) {
-        this.points += correctAnswers * pointsPerAnswer;
+    public int getTimeSpent() {
+        return time_spent;
     }
 
-    // Currently unused
     @Override
-    public int getPoints() {
-        return points;
+    public int getUserCount() {
+        return user_count;
     }
 
     // Currently unused
@@ -104,7 +98,7 @@ public class LeaderboardMain implements Leaderboard {
         File file = getLeaderboardFile();
 
         try (FileWriter writer = new FileWriter(file, true)) {
-            writer.write(username + "," + score + "," + points + "," + badge + "\n");
+            writer.write(username + "," + score + "," + badge + "," + time_spent + "\n");
             System.out.println("Progress saved successfully.");
         } catch(IOException e) {
             System.out.println("An error occured. Progress does not saved.");
@@ -130,51 +124,54 @@ public class LeaderboardMain implements Leaderboard {
 
             scanner.close();
 
-            // Sort by score first, then by points
+            user_count = records.size();
+
+            // Sort by score first, then by time_spent, if not then same rank
             // trim() used to remove spaces to prevent NumberFormatException
             records.sort((a, b) -> {
                 int scoreA = Integer.parseInt(a[1].trim());
                 int scoreB = Integer.parseInt(b[1].trim());
-                int pointsA = Integer.parseInt(a[2].trim());
-                int pointsB = Integer.parseInt(b[2].trim());
+                int timeSpentA = Integer.parseInt(a[3].trim());
+                int timeSpentB = Integer.parseInt(b[3].trim());
 
                 if (scoreB != scoreA) {
                     return scoreB - scoreA;
                 } else {
-                    return pointsB - pointsA;
+                    return timeSpentA - timeSpentB;
                 }
             });
 
             System.out.println("\n===== Leaderboard =====");
+            System.out.println("Total Users: " + user_count);
+
             int rank = 1;
             int previousScore = -1;
-            int previousPoints = -1;
+            int previousTimeSpent = -1;
 
             for (int i = 0; i < records.size(); i++) {
                 String[] data = records.get(i);
                 int currentScore = Integer.parseInt(data[1].trim());
-                int currentPoints = Integer.parseInt(data[2].trim());
+                int currentTimeSpent = Integer.parseInt(data[3].trim());
 
-                if (i > 0 && (currentScore != previousScore || currentPoints != previousPoints)) {
+                if (i > 0 && (currentScore != previousScore || currentTimeSpent != previousTimeSpent)) {
                     rank = i + 1;
                 }
 
                 System.out.println("Rank " + rank);
                 System.out.println("Username: " + data[0].trim());
                 System.out.println("Score: " + data[1].trim());
-                System.out.println("Points: " + data[2].trim());
-                System.out.println("Badge: " + data[3].trim());
+                System.out.println("Badge: " + data[2].trim());
+                System.out.println("Time Spent: " + data[3].trim());
                 System.out.println("-----------------------");
 
                 previousScore = currentScore;
-                previousPoints = currentPoints;
+                previousTimeSpent = currentTimeSpent;
             }
 
         } catch (FileNotFoundException e) {
             System.out.println("No leaderboard file found yet.");
         } catch (NumberFormatException e) {
-            System.out.println("Invalid score or points data in leaderboard file.");
+            System.out.println("Invalid score or time spent data in leaderboard file.");
         }
     }
-
 }

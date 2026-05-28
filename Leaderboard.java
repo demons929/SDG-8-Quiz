@@ -7,9 +7,9 @@ public interface Leaderboard {
     void setScore(int score);
     int getScore();
 
-    void addPoints(int points);
-    void addPoints(int correctAnswers, int pointsPerAnswer);
-    int getPoints();
+    void setTimeSpent(int time_spent);
+    int getTimeSpent();
+    int getUserCount();
 
     String getBadge();
     String assignBadge();
