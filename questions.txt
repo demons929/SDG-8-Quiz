@@ -1,0 +1,20 @@
+TF|AI can assist in creating new jobs in areas like data science and robotics.|True|False|True
+TF|AI can improve productivity and economic growth by optimizing supply chains.|True|False|True
+TF|Machine learning can help businesses predict market trends and improve their economic growth.|True|False|True
+TF|AI and automation will completely eliminate the need for human workers across all industries.|True|False|False
+TF|AI can support sustainable economic growth if managed responsibly.|True|False|True
+TF|Upskilling and continuous learning programs are unnecessary because AI systems are designed to adapt to human skills, not the other way around.|True|False|False
+TF|Generative AI tools can increase economic productivity by accelerating administrative, writing, and coding tasks for workers.|True|False|True
+TF|AI can contribute to climate action while supporting economic growth.|True|False|True
+TF|AI can increase workplace accidents through predictive safety systems.|True|False|False
+TF|SDG 8 is Quality Education.|True|False|False
+MCQ|Which of the following is a positive impact of AI on economic growth?|Increased unemployment|Improved efficiency and productivity|Reduced need for education|Elimination of all industries|Improved efficiency and productivity
+MCQ|Which of these is a risk of AI adoption in workplaces?|Job displacement|Improved safety|Better efficiency|Enhanced innovation|Job displacement
+MCQ|Which SDG is directly linked to decent work and economic growth?|SDG 3|SDG 5|SDG 8|SDG 13|SDG 8
+MCQ|Why is governance important in AI adoption?|To ensure fairness and inclusivity|To eliminate all jobs|To reduce innovation|To ignore ethics|To ensure fairness and inclusivity
+MCQ|Why is human oversight necessary in AI systems?|To prevent bias and errors|To eliminate workers|To reduce efficiency|To ignore ethics|To prevent bias and errors
+MCQ|How can AI help small businesses grow?|By reducing efficiency|By improving productivity|By eliminating workers|By ignoring technology|By improving productivity
+MCQ|How can AI support farmers in boosting economic growth?|Predicting crop yields|Writing poetry|Ignoring soil data|Reducing efficiency|Predicting crop yields
+MCQ|Which principle ensures ethical AI adoption?|Reducing inclusivity|Ignoring fairness|Eliminating oversight|Transparency|Transparency
+MCQ|Which policy ensures AI contributes to inclusive economic growth?|Reducing innovation|Ignoring education gaps|Eliminating oversight|Universal digital literacy|Universal digital literacy
+MCQ|How does AI strengthen human capital development?|Manual repetition|Ignoring education|Personalized learning|Reduced literacy|Personalized learning
