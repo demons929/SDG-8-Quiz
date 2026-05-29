@@ -1,2 +1,2 @@
-# SDG-8-Quiz
+# SDG-4-Quiz
 Java based quiz related to SDG
