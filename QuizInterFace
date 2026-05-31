@@ -1,0 +1,8 @@
+public interface QuizInterface {
+    void loadQuestions(String filename);
+    void startQuiz();
+    boolean checkAnswer(Question question, String userAnswer);
+    double calculateScore();
+    void displayFeedbackMessage(double score);
+    void clearQuiz();
+}

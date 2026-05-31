@@ -37,7 +37,9 @@ public class Quiz {
     }
 }
 
-
+    public void shuffleQuestions() {
+        Collections.shuffle(questionBank);
+    }   
 
     // Get the question bank
     public List<Question> getQuestionBank() {
