@@ -2,41 +2,41 @@ import java.io.*;
 import java.util.*;
 
 public class Quiz {
-    private List<Question> questionBank= new ArrayList<>();
+    private List<Question> questionBank = new ArrayList<>();
     private int correctCount = 0;
 
-    // Load questions from a text file
+    // Load questions from file
     public void loadQuestions(String filename) {
-    try (BufferedReader br = new BufferedReader(new FileReader(filename))) {
-        String line;
-        while ((line = br.readLine()) != null) {
-            String[] parts = line.split("\\|");
-            String type = parts[0];
-            String questionText = parts[1];
-            String[] options = Arrays.copyOfRange(parts, 2, parts.length - 1);
-            String correctAnswer = parts[parts.length - 1];
+        try (BufferedReader br = new BufferedReader(new FileReader(filename))) {
+            String line;
+            while ((line = br.readLine()) != null) {
+                String[] parts = line.split("\\|");
+                String type = parts[0];
+                String questionText = parts[1];
+                String[] options = Arrays.copyOfRange(parts, 2, parts.length - 1);
+                String correctAnswer = parts[parts.length - 1];
+            
+                Question question = null;
 
-            Question question = null;
+                if (type.equalsIgnoreCase("MCQ")) {
+                    question = new MCQ(questionText, options, correctAnswer);
+                } else if (type.equalsIgnoreCase("TF")) {
+                    question = new TrueFalse(questionText, correctAnswer);
+                } else if (type.equalsIgnoreCase("MSQ")) {
+                    String[] correctAnswers = correctAnswer.split(",");
+                    question = new MSQ(questionText, options, correctAnswers);
+                }
 
-            if (type.equalsIgnoreCase("MCQ")) {
-                question = new MCQ(questionText, options, correctAnswer);
-            } else if (type.equalsIgnoreCase("TF")) {
-                question = new TrueFalse(questionText, correctAnswer);
-            } else if (type.equalsIgnoreCase("MSQ")) {
-                String[] correctAnswers = correctAnswer.split(",");
-                question = new MSQ(questionText, options, correctAnswers);
+                if (question != null) {
+                    questionBank.add(question);
+                }     
             }
-
-            if (question != null) {
-                questionBank.add(question);
-            }
+        } catch (IOException e) {
+            System.out.println("Error loading questions: " + e.getMessage());
         }
-    } catch (IOException e) 
-    {
-        System.out.println("Error loading questions: " + e.getMessage());
     }
-}
 
+    // Shuffle questions
     public void shuffleQuestions() {
         Collections.shuffle(questionBank);
     }   
@@ -55,7 +55,7 @@ public class Quiz {
 
     //Check the user's answer and update the correct count 
     public boolean checkAnswer(Question question, String userAnswer) {
-    boolean isCorrect = question.checkAnswer(userAnswer); // polymorphic call
+        boolean isCorrect = question.checkAnswer(userAnswer); // polymorphic call
         if (isCorrect) {
             correctCount++;
         }

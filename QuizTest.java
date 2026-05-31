@@ -23,6 +23,6 @@ public class QuizTest {
 
         double score = quiz.calculateScore();
         System.out.println("Your score: " + score + "%");
-        quiz.displayFeedbackMessage(score);
+        quiz.displayFeedbackMessage(score);   
     }
 }
