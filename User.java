@@ -1,28 +1,53 @@
-// Created by Chan Huan Yee
-public class User{
+//User.java class
+//Author: CHAN HUAN YEE (103615)
+//Date Created : 29/5/2026
+//Description: Class to manage user register matters
+
+import java.io.FileWriter;
+import java.io.IOException;
+
+public class User implements UserInt{
     private String username;
     private String password;
+    private String region;
     private Boolean logged_in;
 
     // Constructor
-    User(String username, String password){
+    User(String username, String password, String region){
         setUsername(username);
         setPass(password);
+        setregion(region);
     }
+    @Override
     public Boolean login(String pass){
         return password==pass;
     }
-
-    public void register(){
-        
+    @Override
+    public void register(String name, String pass,String region){
+        this.create();
     }
 
+    @Override
     public void logout(){
         setLogged(false);
     }
 
+    @Override
     public void update(){
 
+    }
+
+    @Override
+    public void create(){
+        try {
+        FileWriter myWriter = new FileWriter("user.txt");
+        myWriter.write(this.username+"|"+this.password+"|"+this.region+"|");
+        myWriter.close();
+        System.out.println("Successfully wrote to the file.");
+        } catch (IOException e) {
+            System.out.println("An error occurred.");
+            e.printStackTrace();
+        }
     }
 
     // Getter
@@ -38,6 +63,10 @@ public class User{
         return logged_in;
     }
 
+    public String getregion(){
+        return region;
+    }
+
     // Setter
     public void setUsername(String name){
         username=name;
@@ -49,5 +78,9 @@ public class User{
     
     public void setLogged(Boolean logged){
         logged_in=logged;
+    }
+
+    public void setregion(String reg){
+        region=reg;
     }
 }
