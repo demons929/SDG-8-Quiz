@@ -1,20 +1,20 @@
-TF|AI can assist in creating new jobs in areas like data science and robotics.|True|False|True
-TF|AI can improve productivity and economic growth by optimizing supply chains.|True|False|True
-TF|Machine learning can help businesses predict market trends and improve their economic growth.|True|False|True
-TF|AI and automation will completely eliminate the need for human workers across all industries.|True|False|False
-TF|AI can support sustainable economic growth if managed responsibly.|True|False|True
-TF|Upskilling and continuous learning programs are unnecessary because AI systems are designed to adapt to human skills, not the other way around.|True|False|False
-TF|Generative AI tools can increase economic productivity by accelerating administrative, writing, and coding tasks for workers.|True|False|True
-TF|AI can contribute to climate action while supporting economic growth.|True|False|True
-TF|AI can increase workplace accidents through predictive safety systems.|True|False|False
-TF|SDG 8 is Quality Education.|True|False|False
-MCQ|Which of the following is a positive impact of AI on economic growth?|Increased unemployment|Improved efficiency and productivity|Reduced need for education|Elimination of all industries|Improved efficiency and productivity
-MCQ|Which of these is a risk of AI adoption in workplaces?|Job displacement|Improved safety|Better efficiency|Enhanced innovation|Job displacement
-MCQ|Which SDG is directly linked to decent work and economic growth?|SDG 3|SDG 5|SDG 8|SDG 13|SDG 8
-MCQ|Why is governance important in AI adoption?|To ensure fairness and inclusivity|To eliminate all jobs|To reduce innovation|To ignore ethics|To ensure fairness and inclusivity
-MCQ|Why is human oversight necessary in AI systems?|To prevent bias and errors|To eliminate workers|To reduce efficiency|To ignore ethics|To prevent bias and errors
-MCQ|How can AI help small businesses grow?|By reducing efficiency|By improving productivity|By eliminating workers|By ignoring technology|By improving productivity
-MCQ|How can AI support farmers in boosting economic growth?|Predicting crop yields|Writing poetry|Ignoring soil data|Reducing efficiency|Predicting crop yields
-MCQ|Which principle ensures ethical AI adoption?|Reducing inclusivity|Ignoring fairness|Eliminating oversight|Transparency|Transparency
-MCQ|Which policy ensures AI contributes to inclusive economic growth?|Reducing innovation|Ignoring education gaps|Eliminating oversight|Universal digital literacy|Universal digital literacy
-MCQ|How does AI strengthen human capital development?|Manual repetition|Ignoring education|Personalized learning|Reduced literacy|Personalized learning
+TF|Social engineering such as phishing, is a manipulation technique that relies on computer error to gain private information, access or valuables.|True|False|False
+TF|Performing security audits enables security professionals to review an organization's security records, activities and related documents.|True|False|True
+TF|Ethical hackers identify,analyze and preserve criminal evidence with networks, computers and electronic devices.|True|False|False
+TF|A way that the Morris worm helped shape the security industry is leading the development of computer response teams.|True|False|True
+TF|Identify theft is the act of stealing personal information to commit fraud while impersonating a victim.|True|False|True
+TF|Installing prevention software is one of the task of responsibilities of entry-level security analysts.|True|False|True
+MCQ|Which is the purpose of protecting networks, devices, people and data from unauthorized access or criminal exploitation.|Cybersecurity|Business continuity|Change-management|Planning|a
+MCQ|An employee receives an email that they believe to be legitimate. They click on a compromised link within the email. What type of internal threat does this scenario describe?|Abusive|Intentional|Accidental|Operational|c
+MCQ|An individual in their first job as an entry-level security professional. They apply the problem-solving proficiencies that they learned in past roles to their current security career. What does this scenario describe?|Having expertise with a specific procedure|Taking on-the-job training|Understanding busines standards|Using transferable skills|d
+MCQ|What is regulatory compliance?|Threats and risks from employees and external vendors|Expenses and fines associated with vulnerabilities|Laws and guidelines that require implementation of security standards|Sites and services that require complex passwords to access|c
+MCQ|A security professional investigates an alert about an unknown user accessing a system within their organization. What is the purpose of computer forensics in this situation?|Identify, analyze and preserve criminal evidence|Implement tools that help detect an incident|Establish new security frameworks, controls, and regulations for the business|Make upgrades to network security|a
+MCQ|Fill in the blank: A computer virus is malicious _____ that interferes with computer operations and causes damage.|hardware|sequencing|code|formatting|c
+MCQ|Fill in the blank: Security _____ and event management (SIEM) tools enable security professionals to identify and analyze threats, risks and vulnerabilities.|identify|information|improvement|intelligence|b
+MCQ|Fill in the blank: Cybersecurity is the pratice of ensuring __________ by protecting networks, devices, people and data from unauthorized access or criminal exploitation.|continuity,infrastructure and attainment of business goals|compliance, instructions and accuracy|customer trust, increased revenue and advancement|confidentially, integrity and availability of information|d
+MSQ|What are the primary responsibilities of an entry-level security analyst?|Create compliance laws|Search for weaknesses|Protect information|Monitor systems|b,c,d
+MSQ|In what ways do security teams bring value to an organization?|Increasing operational expenses|Protecting against external and internal threats|Achieving regulatory compliance|Reducing business productivity|b,c
+MSQ|Which of the following proficiencies are transferable skills, likely to be applicable in almost any field?|Analysis|Problem-solving|Written and verbal communication|Programming|a,b,c
+MSQ|Which of the following proficiencies are technical skills that are needed to become an entry-level security analyst?|Programming|Collabration|Data analysis|Regulation writing|a,c
+MSQ|What are the examples of sensitive personally identifiable information (SPII) that cybersecurity professionals need to protct?|Medical records|Bank account numbers|Email addresses|Last names|a,b
+MSQ|What were the key impacts of the Equifax breach?|Developers were able to track illegal copies of software and prevent pirated licenses.|Phishing became illegal due to significant public outcry.|The significant financial consequences of breach became more apparent.|Millions of customers' PII was stolen.|c,d
