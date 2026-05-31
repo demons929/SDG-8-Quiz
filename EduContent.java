@@ -1,3 +1,8 @@
+//EduContent.java class
+//Author: Darren Huang Huat Yao (102511)
+//Date Created : 29/5/2026
+//Description: Class for displaying educational content in the EduContent panel
+
 import javax.swing.*;
 import java.awt.*;
 import java.io.*;
@@ -70,6 +75,7 @@ public class EduContent extends JPanel implements Display {
         contentArea.setText("");
     }
 
+    //For testing purposes
     public String getContentText(){
         return contentArea.getText();
     }
