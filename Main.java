@@ -12,8 +12,10 @@ public class Main extends JFrame {
 
     public Main() {
         // Frame setup
-        setTitle("APP NAME");
-        setSize(500,400);
+        setTitle("Shieldy");
+        setSize(440,956);
+        ImageIcon icon = new ImageIcon("app_logo.png");
+        setIconImage(icon.getImage());
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(new BorderLayout());
         setResizable(false);
@@ -21,14 +23,17 @@ public class Main extends JFrame {
         // Top panel (App name left, user info right)
         JPanel topPanel = new JPanel(new BorderLayout());
 
-        JLabel appName = new JLabel("APP NAME");
+        JLabel appName = new JLabel("Shieldy");
         appName.setFont(new Font("Arial", Font.BOLD, 24));
         appName.setHorizontalAlignment(SwingConstants.LEFT);
+        appName.setIcon(icon);
+        appName.setPreferredSize(new Dimension(220,75));
         topPanel.add(appName, BorderLayout.WEST);
 
+
         JPanel userInfoPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
-        usernameLabel = new JLabel("Username: Name");
-        levelLabel = new JLabel("Level: Beginner");
+        usernameLabel = new JLabel("Username:");
+        levelLabel = new JLabel("Badge:");
         userInfoPanel.add(usernameLabel);
         userInfoPanel.add(levelLabel);
         topPanel.add(userInfoPanel, BorderLayout.EAST);

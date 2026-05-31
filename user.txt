@@ -1,0 +1,5 @@
+admin|admin123
+john_doe|password123
+cyber_student|shieldy2024
+test_user|qwerty456
+demo_account|demo789
