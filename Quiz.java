@@ -1,9 +1,11 @@
 import java.io.*;
 import java.util.*;
+import javax.sound.sampled.*;
 
 public class Quiz {
     private List<Question> questionBank = new ArrayList<>();
     private int correctCount = 0;
+    private Clip clip; // For Background music
 
     // Load questions from file
     public void loadQuestions(String filename) {
@@ -79,6 +81,44 @@ public class Quiz {
             System.out.println("You can do better!");
         } else {
             System.out.println("Don't give up!");
+        }
+    }
+
+    public void startQuiz(){
+        int qNum = 1;
+        for (Question question : questionBank) {
+            System.out.println("Question " + qNum + ": ");
+            question.displayQuestion();
+           
+            String userAnswer = getUserAnswer();
+            boolean correct = checkAnswer(question, userAnswer);
+
+            System.out.println(correct ? "Correct!" : "Incorrect!");
+            System.out.println(); // Add a line break after each question for better readability
+            qNum++;
+        }
+
+        double score = calculateScore();
+        System.out.println("Your score: " + score + "%");
+        displayFeedbackMessage(score);
+    }
+
+    // Background music methods
+    public void playBackgroundMusic (String filepath){
+        try {
+            AudioInputStream audioStream = AudioSystem.getAudioInputStream(new File(filepath));
+            clip = AudioSystem.getClip();
+            clip.open(audioStream);
+            clip.loop(Clip.LOOP_CONTINUOUSLY);
+        } catch (UnsupportedAudioFileException | IOException | LineUnavailableException e) {
+            System.out.println("Error playing background music: " + e.getMessage());
+        }
+    }
+
+    public void stopBackgroundMusic(){
+        if (clip != null && clip.isRunning()) {
+            clip.stop();
+            clip.close();
         }
     }
 }
