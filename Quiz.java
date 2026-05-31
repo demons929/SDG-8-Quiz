@@ -7,23 +7,36 @@ public class Quiz {
 
     // Load questions from a text file
     public void loadQuestions(String filename) {
-        try (BufferedReader br = new BufferedReader(new FileReader(filename))) {
-            String line;
-            while ((line = br.readLine()) != null) {
-                // Example format: TYPE|Question|Option1|Option2|Option3|Option4|CorrectAnswer
-                String[] parts = line.split("\\|");
-                String type = parts[0];
-                String questionText = parts[1];
-                String[] options = Arrays.copyOfRange(parts, 2, parts.length - 1);
-                String correctAnswer = parts[parts.length - 1];
+    try (BufferedReader br = new BufferedReader(new FileReader(filename))) {
+        String line;
+        while ((line = br.readLine()) != null) {
+            String[] parts = line.split("\\|");
+            String type = parts[0];
+            String questionText = parts[1];
+            String[] options = Arrays.copyOfRange(parts, 2, parts.length - 1);
+            String correctAnswer = parts[parts.length - 1];
 
-                Question Question = new Question(type, questionText, options, correctAnswer);
-                questionBank.add(Question);
+            Question question = null;
+
+            if (type.equalsIgnoreCase("MCQ")) {
+                question = new MCQ(questionText, options, correctAnswer);
+            } else if (type.equalsIgnoreCase("TF")) {
+                question = new TrueFalse(questionText, correctAnswer);
+            } else if (type.equalsIgnoreCase("MSQ")) {
+                String[] correctAnswers = correctAnswer.split(",");
+                question = new MSQ(questionText, options, correctAnswers);
             }
-        } catch (IOException e) {
-            System.out.println("Error loading questions: " + e.getMessage());
+
+            if (question != null) {
+                questionBank.add(question);
+            }
         }
+    } catch (IOException e) 
+    {
+        System.out.println("Error loading questions: " + e.getMessage());
     }
+}
+
 
 
     // Get the question bank
@@ -39,15 +52,14 @@ public class Quiz {
     }
 
     //Check the user's answer and update the correct count 
-    // Need to update (20 May Work in progress)
     public boolean checkAnswer(Question question, String userAnswer) {
-        boolean isCorrect = question.getCorrectAnswer().equalsIgnoreCase(userAnswer);
-        if (isCorrect){
+    boolean isCorrect = question.checkAnswer(userAnswer); // polymorphic call
+        if (isCorrect) {
             correctCount++;
         }
         return isCorrect;
     }
-
+    
     // Calculate the user's score in percentage
     public double calculateScore(){
         return ((double) correctCount / questionBank.size()) * 100;
