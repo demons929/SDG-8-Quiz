@@ -9,7 +9,7 @@ public class TrueFalse extends Question {
     @Override
     public void displayQuestion() {
         System.out.println(questionText);
-        System.out.println("True / False");
+        System.out.println("True/False");
     }
 
     @Override

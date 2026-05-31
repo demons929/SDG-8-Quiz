@@ -18,6 +18,10 @@ public class MCQ extends Question {
 
     @Override
     public boolean checkAnswer(String userAnswer) {
+        //When user input is empty or null, return false immediately to avoid errors
+        if (userAnswer == null || userAnswer.trim().isEmpty()) {
+            return false; 
+        }
         // Convert user input (like "a", "b", "c", "d") into an index
         char choice = Character.toLowerCase(userAnswer.trim().charAt(0));
         int index = choice - 'a';

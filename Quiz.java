@@ -2,7 +2,7 @@ import java.io.*;
 import java.util.*;
 
 public class Quiz {
-    private List<Question> questionBank = new ArrayList<>();
+    private List<Question> questionBank= new ArrayList<>();
     private int correctCount = 0;
 
     // Load questions from a text file
@@ -37,7 +37,9 @@ public class Quiz {
     }
 }
 
-
+    public void shuffleQuestions() {
+        Collections.shuffle(questionBank);
+    }   
 
     // Get the question bank
     public List<Question> getQuestionBank() {
