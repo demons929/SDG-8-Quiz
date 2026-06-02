@@ -1,194 +1,189 @@
 import javax.swing.*;
 import java.awt.*;
-import java.util.HashMap;
-import java.util.Map;
 
 public class MainTest extends JFrame {
 
-    private AuthService authService;
-    private Authenticatable currentUser; // Tracks login state
-    private JPanel centerContainer;      // Swappable screen area
+    private CardLayout cardLayout;
+    private JPanel mainPanel;
+    private JPanel loginPanel, registerPanel, menuPanel, learningPanel, quizPanel;
 
-    // 🔹 Calling the class name creates the object & shows LOGIN by default
     public MainTest() {
+        // Main Frame for the app
         setTitle("Shieldy");
-        setSize(440, 956);
+        setSize(440, 856);
+        ImageIcon icon = new ImageIcon("app_logo.png");
+        setIconImage(icon.getImage());
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setResizable(false);
         setLocationRelativeTo(null);
 
-        // Load app icon
-        try {
-            ImageIcon icon = new ImageIcon("app_logo.png");
-            setIconImage(icon.getImage());
-        } catch (Exception e) {
-            System.out.println("⚠️ app_logo.png not found");
-        }
+        // CardLayout manages switching between panels(login, register, main, learning, quiz, leaderboard)
+        cardLayout = new CardLayout();
+        mainPanel = new JPanel(cardLayout);
 
-        authService = new AuthService();
-        currentUser = null; // Default state: NOT logged in
+        // Create and add panels
+        loginPanel = createLoginPanel();
+        registerPanel = createRegisterPanel();
+        menuPanel = createMainMenuPanel();
 
-        // Container for switching between Login ↔ Main Menu
-        centerContainer = new JPanel(new BorderLayout());
-        add(centerContainer, BorderLayout.CENTER);
 
-        // Top bar (optional but keeps UI consistent)
-        JPanel topPanel = new JPanel(new BorderLayout());
-        JLabel appTitle = new JLabel("Shieldy", SwingConstants.CENTER);
-        appTitle.setFont(new Font("Arial", Font.BOLD, 24));
-        topPanel.add(appTitle, BorderLayout.CENTER);
-        add(topPanel, BorderLayout.NORTH);
+        mainPanel.add(loginPanel, "LOGIN");
+        mainPanel.add(registerPanel, "REGISTER");
+        mainPanel.add(menuPanel, "MENU");
 
-        // 🟢 DEFAULT: Show login menu on instantiation
-        showLoginMenu();
+        add(mainPanel);
+        
+        // Start on login screen
+        cardLayout.show(mainPanel, "LOGIN");
     }
 
-    // 📱 LOGIN MENU SCREEN
-    public void showLoginMenu() {
-        centerContainer.removeAll();
-        JPanel loginPanel = new JPanel(new GridLayout(6, 1, 10, 10));
-        loginPanel.setBorder(BorderFactory.createEmptyBorder(30, 20, 30, 20));
+    private JPanel createLoginPanel() {
+        JPanel panel = new JPanel(new GridBagLayout());
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.insets = new Insets(5, 5, 5, 5);
+        gbc.fill = GridBagConstraints.HORIZONTAL;
 
-        JLabel title = new JLabel("🔐 Login to Continue", SwingConstants.CENTER);
-        title.setFont(new Font("Arial", Font.BOLD, 18));
+        JLabel titleLabel = new JLabel("Login", SwingConstants.CENTER);
+        titleLabel.setFont(new Font("Arial", Font.BOLD, 18));
+        gbc.gridx = 0; gbc.gridy = 0; gbc.gridwidth = 2;
+        panel.add(titleLabel, gbc);
 
-        JTextField userField = new JTextField();
-        JPasswordField passField = new JPasswordField();
+        JTextField userField = new JTextField(15);
+        gbc.gridx = 0; gbc.gridy = 1; gbc.gridwidth = 1;
+        panel.add(new JLabel("Username:"), gbc);
+        gbc.gridx = 1;
+        panel.add(userField, gbc);
+
+        JPasswordField passField = new JPasswordField(15);
+        gbc.gridx = 0; gbc.gridy = 2; gbc.gridwidth = 1;
+        panel.add(new JLabel("Password:"), gbc);
+        gbc.gridx = 1;
+        panel.add(passField, gbc);
 
         JButton loginBtn = new JButton("Login");
-        JButton registerBtn = new JButton("Register");
-        JButton guestBtn = new JButton("Continue as Guest");
+        gbc.gridx = 0; gbc.gridy = 3; gbc.gridwidth = 2;
+        gbc.anchor = GridBagConstraints.CENTER;
+        panel.add(loginBtn, gbc);
 
-        Font btnFont = new Font("Arial", Font.BOLD, 15);
-        for (JButton b : new JButton[]{loginBtn, registerBtn, guestBtn}) b.setFont(btnFont);
+        JButton regLink = new JButton("Don't have an account? Register");
+        regLink.setBorderPainted(false);
+        regLink.setContentAreaFilled(false);
+        regLink.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        gbc.gridy = 4;
+        panel.add(regLink, gbc);
 
-        // ✅ LOGIN ACTION → Updates object state & switches to main menu
         loginBtn.addActionListener(e -> {
-            String uid = userField.getText().trim();
-            String pwd = new String(passField.getPassword());
-
-            Authenticatable user = authService.login(uid, pwd);
-            if (user != null) {
-                currentUser = user;           // 🔄 Update object's internal state
-                showMainMenu();               //  Show main menu using the same object
+            // In a real app, validate credentials here
+            if (!userField.getText().trim().isEmpty() && passField.getPassword().length > 0) {
+                cardLayout.show(mainPanel, "MENU");
+                ((JLabel) ((JPanel) menuPanel.getComponent(0)).getComponent(0))
+                        .setText("Welcome, " + userField.getText() + "!");
             } else {
-                JOptionPane.showMessageDialog(this, "❌ Invalid username or password");
+                JOptionPane.showMessageDialog(this, "Please fill in all fields.", "Error", JOptionPane.ERROR_MESSAGE);
             }
         });
 
-        // 📝 REGISTER ACTION
-        registerBtn.addActionListener(e -> {
-            String uid = JOptionPane.showInputDialog(this, "New Username:");
-            String pwd = JOptionPane.showInputDialog(this, "New Password:");
-            String name = JOptionPane.showInputDialog(this, "Display Name:");
-            if (uid != null && pwd != null && name != null) {
-                authService.register(uid, pwd, name);
-                JOptionPane.showMessageDialog(this, "✅ Registered! Please login.");
+        regLink.addActionListener(e -> cardLayout.show(mainPanel, "REGISTER"));
+
+        return panel;
+    }
+
+    private JPanel createRegisterPanel() {
+        JPanel panel = new JPanel(new GridBagLayout());
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.insets = new Insets(5, 5, 5, 5);
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+
+        JLabel titleLabel = new JLabel("Register", SwingConstants.CENTER);
+        titleLabel.setFont(new Font("Arial", Font.BOLD, 18));
+        gbc.gridx = 0; gbc.gridy = 0; gbc.gridwidth = 2;
+        panel.add(titleLabel, gbc);
+
+        JTextField regUser = new JTextField(15);
+        gbc.gridx = 0; gbc.gridy = 1; gbc.gridwidth = 1;
+        panel.add(new JLabel("Username:"), gbc);
+        gbc.gridx = 1;
+        panel.add(regUser, gbc);
+
+        JPasswordField regPass = new JPasswordField(15);
+        gbc.gridx = 0; gbc.gridy = 2; gbc.gridwidth = 1;
+        panel.add(new JLabel("Password:"), gbc);
+        gbc.gridx = 1;
+        panel.add(regPass, gbc);
+
+        JPasswordField regConfirm = new JPasswordField(15);
+        gbc.gridx = 0; gbc.gridy = 3; gbc.gridwidth = 1;
+        panel.add(new JLabel("Confirm:"), gbc);
+        gbc.gridx = 1;
+        panel.add(regConfirm, gbc);
+
+        JButton regBtn = new JButton("Create Account");
+        gbc.gridx = 0; gbc.gridy = 4; gbc.gridwidth = 2;
+        gbc.anchor = GridBagConstraints.CENTER;
+        panel.add(regBtn, gbc);
+
+        JButton backToLogin = new JButton("Already have an account? Login");
+        backToLogin.setBorderPainted(false);
+        backToLogin.setContentAreaFilled(false);
+        backToLogin.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        gbc.gridy = 5;
+        panel.add(backToLogin, gbc);
+
+        regBtn.addActionListener(e -> {
+            String pass = new String(regPass.getPassword());
+            String confirm = new String(regConfirm.getPassword());
+            if (regUser.getText().trim().isEmpty() || pass.isEmpty()) {
+                JOptionPane.showMessageDialog(this, "Please fill in all fields.", "Error", JOptionPane.ERROR_MESSAGE);
+            } else if (!pass.equals(confirm)) {
+                JOptionPane.showMessageDialog(this, "Passwords do not match.", "Error", JOptionPane.ERROR_MESSAGE);
+            } else {
+                JOptionPane.showMessageDialog(this, "Account created successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
+                cardLayout.show(mainPanel, "LOGIN");
             }
         });
 
-        // 👤 GUEST ACTION
-        guestBtn.addActionListener(e -> {
-            currentUser = new SimpleUser("guest", "", "Guest"); // Temporary guest object
-            showMainMenu();
-        });
+        backToLogin.addActionListener(e -> cardLayout.show(mainPanel, "LOGIN"));
 
-        loginPanel.add(title);
-        loginPanel.add(new JLabel("Username:"));
-        loginPanel.add(userField);
-        loginPanel.add(new JLabel("Password:"));
-        loginPanel.add(passField);
-        loginPanel.add(loginBtn);
-        loginPanel.add(registerBtn);
-        loginPanel.add(guestBtn);
-
-        centerContainer.add(loginPanel, BorderLayout.CENTER);
-        centerContainer.revalidate();
-        centerContainer.repaint();
+        return panel;
     }
 
-    // 🏠 MAIN MENU SCREEN (Shows after login/guest)
-    public void showMainMenu() {
-        centerContainer.removeAll();
-        JPanel mainPanel = new JPanel(new GridLayout(5, 1, 10, 10));
-        mainPanel.setBorder(BorderFactory.createEmptyBorder(30, 20, 30, 20));
+    private JPanel createMainMenuPanel() {
+        JPanel panel = new JPanel(new BorderLayout());
+        JLabel welcomeLabel = new JLabel("Welcome, User!", SwingConstants.CENTER);
+        welcomeLabel.setFont(new Font("Arial", Font.PLAIN, 20));
+        panel.add(welcomeLabel, BorderLayout.CENTER);
 
-        // 👋 Dynamic welcome message using the logged-in object's data
-        JLabel welcome = new JLabel("👋 Welcome, " + currentUser.getName() + "!", SwingConstants.CENTER);
-        welcome.setFont(new Font("Arial", Font.BOLD, 20));
+        JButton learnButton = new JButton("Learn");
+        JButton quizButton = new JButton("Quiz");
+        JButton leaderboardButton = new JButton("Leaderboard");
+        JButton quitButton = new JButton("Quit");
+        JButton logoutBtn = new JButton("Logout");
+        JPanel btnPanel = new JPanel();
+        btnPanel.add(logoutBtn);
+        btnPanel.add(learnButton);
+        btnPanel.add(quizButton);
+        btnPanel.add(leaderboardButton);
+        btnPanel.add(quitButton);
+        panel.add(btnPanel, BorderLayout.SOUTH);
 
-        JButton learnBtn = new JButton(" Learn");
-        JButton quizBtn = new JButton("🎯 Quiz");
-        JButton leaderboardBtn = new JButton("🏆 Leaderboard");
-        JButton logoutBtn = new JButton("🚪 Logout");
+        logoutBtn.addActionListener(e -> cardLayout.show(mainPanel, "LOGIN"));
 
-        Font btnFont = new Font("Arial", Font.BOLD, 17);
-        for (JButton b : new JButton[]{learnBtn, quizBtn, leaderboardBtn, logoutBtn}) b.setFont(btnFont);
-
-        // 🚪 LOGOUT → Resets object state & returns to login
-        logoutBtn.addActionListener(e -> {
-            currentUser = null;
-            showLoginMenu();
+        learnButton.addActionListener(e -> {
+            // Add the navigation to Edu Content here
         });
 
-        // Placeholder actions
-        learnBtn.addActionListener(e -> JOptionPane.showMessageDialog(this, "📖 Learning module loading..."));
-        quizBtn.addActionListener(e -> JOptionPane.showMessageDialog(this, "🎯 Quiz starting..."));
-        leaderboardBtn.addActionListener(e -> JOptionPane.showMessageDialog(this, " Leaderboard loading..."));
+        quizButton.addActionListener(e -> {
+            // Add the quiz navigation here
+        });
 
-        mainPanel.add(welcome);
-        mainPanel.add(learnBtn);
-        mainPanel.add(quizBtn);
-        mainPanel.add(leaderboardBtn);
-        mainPanel.add(logoutBtn);
+        leaderboardButton.addActionListener(e -> {
+            // Add the leaderboard navigation here
+        });
 
-        centerContainer.add(mainPanel, BorderLayout.CENTER);
-        centerContainer.revalidate();
-        centerContainer.repaint();
+        return panel;
     }
 
-    // 🚀 ENTRY POINT
     public static void main(String[] args) {
-        // 1️⃣ Calling the class name → creates object & shows LOGIN
-        MainTest app = new MainTest();
-        app.setVisible(true);
-
-        // 2️ Later, you can call object methods to force screens:
-        // app.showMainMenu();  // Shows main menu
-        // app.showLoginMenu(); // Shows login menu
+        // Swing should run on the Event Dispatch Thread
+        SwingUtilities.invokeLater(() -> new MainTest().setVisible(true));
     }
-}
-
-// 🔐 Lightweight Auth Support Classes
-interface Authenticatable {
-    String getUserId();
-    String getName();
-    boolean validatePassword(String pwd);
-}
-
-class AuthService {
-    private Map<String, Authenticatable> users = new HashMap<>();
-
-    public AuthService() {
-        // Demo accounts for testing
-        users.put("admin", new SimpleUser("admin", "123456", "Admin"));
-        users.put("user", new SimpleUser("user", "pass", "TestUser"));
-    }
-
-    public Authenticatable login(String uid, String pwd) {
-        Authenticatable u = users.get(uid);
-        return (u != null && u.validatePassword(pwd)) ? u : null;
-    }
-
-    public void register(String uid, String pwd, String name) {
-        if (!users.containsKey(uid)) users.put(uid, new SimpleUser(uid, pwd, name));
-    }
-}
-
-class SimpleUser implements Authenticatable {
-    String uid, pwd, name;
-    SimpleUser(String uid, String pwd, String name) { this.uid=uid; this.pwd=pwd; this.name=name; }
-    public String getUserId() { return uid; }
-    public String getName() { return name; }
-    public boolean validatePassword(String p) { return pwd.equals(p); }
 }
