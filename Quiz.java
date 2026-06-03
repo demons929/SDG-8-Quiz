@@ -60,6 +60,18 @@ public class Quiz {
         }
         return isCorrect;
     }
+
+    public boolean checkAnswer(Question question, Set<String> userSelections) {
+        if (!(question instanceof MSQ)) {
+            return false;
+        }
+
+        boolean isCorrect = ((MSQ) question).checkAnswer(userSelections);
+        if (isCorrect) {
+            correctCount++;
+        }
+        return isCorrect;
+    }
     
     // Calculate the user's score in percentage
     public double calculateScore(){
@@ -97,6 +109,22 @@ public class Quiz {
         if (clip != null && clip.isRunning()) {
             clip.stop();
             clip.close();
+        }
+    }
+
+    public void appendScore(String username, String password, String region, double score) {
+        try {
+            File file = new File("user.txt");
+            try (FileWriter myWriter = new FileWriter(file, true)) {
+                if (file.length() > 0) {
+                    myWriter.write(System.lineSeparator());
+                }
+                myWriter.write(username + "|" + password + "|" + region + "|" + score);
+                System.out.println("Score appended to user.txt");
+            }
+        } catch (IOException e) {
+            System.out.println("An error occurred while saving score.");
+            e.printStackTrace();
         }
     }
 }

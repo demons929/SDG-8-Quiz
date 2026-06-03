@@ -11,7 +11,7 @@ import javax.swing.table.DefaultTableModel;
 // Description: The main function of Leaderboard
 
 public class LeaderboardMain implements Leaderboard {
-    private int score;
+    private double score;
     private String badge;
     private int time_spent;
     private int user_count;
@@ -72,13 +72,13 @@ public class LeaderboardMain implements Leaderboard {
         // Sort by score first, then by time_spent, if not then same rank
         // trim() used to remove spaces to prevent NumberFormatException
         records.sort((a, b) -> {
-            int scoreA = Integer.parseInt(a[1].trim());
-            int scoreB = Integer.parseInt(b[1].trim());
+            double scoreA = Double.parseDouble(a[1].trim());
+            double scoreB = Double.parseDouble(b[1].trim());
             int timeSpentA = Integer.parseInt(a[3].trim());
             int timeSpentB = Integer.parseInt(b[3].trim());
 
             if (scoreB != scoreA) {
-                return scoreB - scoreA;
+                return Double.compare(scoreB, scoreA);
             } else {
                 return timeSpentA - timeSpentB;
             }
@@ -104,12 +104,12 @@ public class LeaderboardMain implements Leaderboard {
         try {
             ArrayList<String[]> records = loadLeaderboardRecords();
             int rank = 1;
-            int previousScore = -1;
+            double previousScore = -1;
             int previousTimeSpent = -1;
 
             for (int i = 0; i < records.size(); i++) {
                 String[] data = records.get(i);
-                int currentScore = Integer.parseInt(data[1].trim());
+                double currentScore = Double.parseDouble(data[1].trim());
                 int currentTimeSpent = Integer.parseInt(data[3].trim());
 
                 if (i > 0 && (currentScore != previousScore || currentTimeSpent != previousTimeSpent)) {
@@ -182,7 +182,7 @@ public class LeaderboardMain implements Leaderboard {
     }
 
     @Override
-    public void setScore(int score) {
+    public void setScore(double score) {
         this.score = score;
         assignBadge();
     }

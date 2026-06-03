@@ -4,7 +4,7 @@
 
 public interface Leaderboard {
 
-    void setScore(int score);
+    void setScore(double score);
     void setTimeSpent(int time_spent);
     void saveProgress(String username);
     void displayLeaderboardGUI();

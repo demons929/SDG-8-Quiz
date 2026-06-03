@@ -1,9 +1,9 @@
 
 admin|admin123|Asia
 john_doe|password123|Europe|90|Diamond|65
-cyber_student|shieldy2024|Asia
-test_user|qwerty456|Asia
-demo_account|demo789|Asia
+cyber_student|shieldy2024|Asia|60|Gold|70
+test_user|qwerty456|Asia|60|Gold|62
+demo_account|demo789|Asia|40|Silver|50
 h|hu|North America
 q|qwer|Australia
 w|qwer|Australia
