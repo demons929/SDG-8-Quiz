@@ -4,8 +4,7 @@ public class QuizTest {
         quiz.loadQuestions("questions.txt");
         quiz.shuffleQuestions();
 
-        quiz.playBackgroundMusic("kahoot.wav");
-        quiz.startQuiz();   
+        quiz.playBackgroundMusic("kahoot.wav");  
         quiz.stopBackgroundMusic();
     }
 }

@@ -27,25 +27,25 @@ public class QuizGUI extends JFrame {
         quiz.shuffleQuestions();
 
         // Question label
-        questionLabel = new JLabel("", SwingConstants.CENTER);
+        questionLabel = new JLabel("", SwingConstants.LEFT);
         questionLabel.setFont(new Font("Arial", Font.BOLD, 18));
         questionLabel.setBorder(BorderFactory.createEmptyBorder(20, 10, 20, 10));
         add(questionLabel, BorderLayout.NORTH);
 
-        // Options panel
+        // Options panel (BoxLayout for flexible alignment)
         optionsPanel = new JPanel();
-        optionsPanel.setLayout(new GridLayout(0, 1, 10, 10));
-        optionsPanel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
+        optionsPanel.setLayout(new BoxLayout(optionsPanel, BoxLayout.Y_AXIS));
+        optionsPanel.setBorder(BorderFactory.createEmptyBorder(30, 30, 30, 30));
         add(optionsPanel, BorderLayout.CENTER);
 
         // Feedback label
         feedbackLabel = new JLabel("", SwingConstants.CENTER);
-        feedbackLabel.setFont(new Font("Arial", Font.ITALIC, 16));
+        feedbackLabel.setFont(new Font("Arial", Font.BOLD, 16));
         feedbackLabel.setBorder(BorderFactory.createEmptyBorder(10, 10, 20, 10));
         add(feedbackLabel, BorderLayout.SOUTH);
 
         // Start background music
-        playBackgroundMusic("kahoot.wav");
+        quiz.playBackgroundMusic("kahoot.wav");
 
         // Show first question
         showQuestion();
@@ -56,79 +56,129 @@ public class QuizGUI extends JFrame {
 
         if (currentIndex < quiz.getQuestionBank().size()) {
             Question q = quiz.getQuestionBank().get(currentIndex);
-            questionLabel.setText("<html><body style='text-align:center;'>" + q.getQuestionText() + "</body></html>");
+            questionLabel.setText("<html><body style='text-align:left;'>"
+                    + "Question " + (currentIndex + 1) + " of " + quiz.getQuestionBank().size()
+                    + "<br>" + q.getQuestionText() + "</body></html>");
 
             if (q instanceof MSQ) {
-                // Multiple Selection Question → JCheckBox
-                JCheckBox[] checkBoxes = new JCheckBox[q.getOptions().length];
-                for (int i = 0; i < q.getOptions().length; i++) {
-                    checkBoxes[i] = new JCheckBox(q.getOptions()[i]);
-                    checkBoxes[i].setFont(new Font("Arial", Font.PLAIN, 16));
-                    optionsPanel.add(checkBoxes[i]);
+                // Multiple Selection Question → JButton toggle style
+                Set<String> userSelections = new HashSet<>();
+
+                for (String opt : q.getOptions()) {
+                    String wrappedText = "<html><body style='width:320px; text-align:left;'>"
+                            + opt + "</body></html>";
+
+                    JButton btn = new JButton(wrappedText);
+                    btn.setFont(new Font("Arial", Font.PLAIN, 16));
+                    btn.setPreferredSize(new Dimension(340, 60));   // same size as MCQ/TF
+                    btn.setMaximumSize(new Dimension(340, 60));
+                    btn.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+                    btn.addActionListener(e -> {
+                        if (userSelections.contains(opt)) {
+                            // Deselect
+                            userSelections.remove(opt);
+                            btn.setBackground(null);
+                            btn.setForeground(Color.BLACK);
+                        } else {
+                            // Select
+                            userSelections.add(opt);
+                            btn.setBackground(new Color(173, 216, 230)); // light blue
+                            btn.setForeground(Color.BLACK);
+                        }
+                    });
+
+                    optionsPanel.add(btn);
+                    optionsPanel.add(Box.createRigidArea(new Dimension(0, 8)));
                 }
 
+                // Submit button centered
                 JButton submitBtn = new JButton("Submit");
                 submitBtn.setFont(new Font("Arial", Font.BOLD, 16));
-                submitBtn.addActionListener(e -> {
-                    Set<String> userSelections = new HashSet<>();
-                    for (JCheckBox cb : checkBoxes) {
-                        if (cb.isSelected()) {
-                            userSelections.add(cb.getText());
-                        }
-                    }
-                    boolean correct = ((MSQ) q).checkAnswer(userSelections);
-                    feedbackLabel.setText(correct ? "Correct!" : "Wrong!");
-                    currentIndex++;
-                    SwingUtilities.invokeLater(() -> showQuestion());
-                });
+                submitBtn.setPreferredSize(new Dimension(300, 50));
+                submitBtn.setMaximumSize(new Dimension(300, 50));
+                submitBtn.setAlignmentX(Component.CENTER_ALIGNMENT);
+                optionsPanel.add(Box.createRigidArea(new Dimension(0, 15)));
                 optionsPanel.add(submitBtn);
+
+                submitBtn.addActionListener(e -> {
+                    boolean correct = ((MSQ) q).checkAnswer(userSelections);
+
+                    if (correct) {
+                        submitBtn.setBackground(Color.GREEN);
+                        submitBtn.setForeground(Color.WHITE);
+                    } else {
+                        submitBtn.setBackground(Color.RED);
+                        submitBtn.setForeground(Color.WHITE);
+                    }
+                    submitBtn.setEnabled(false);
+
+                    javax.swing.Timer timer = new javax.swing.Timer(1000, ev -> {
+                        currentIndex++;
+                        showQuestion();
+                    });
+                    timer.setRepeats(false);
+                    timer.start();
+                });
 
             } else {
                 // MCQ / TF → JButton
                 for (String opt : q.getOptions()) {
-                    JButton btn = new JButton(opt);
+                    String wrappedText = "<html><body style='width:320px; text-align:left;'>"
+                            + opt + "</body></html>";
+
+                    JButton btn = new JButton(wrappedText);
                     btn.setFont(new Font("Arial", Font.PLAIN, 16));
+                    btn.setPreferredSize(new Dimension(340, 60));   // consistent size
+                    btn.setMaximumSize(new Dimension(340, 60));
+                    btn.setAlignmentX(Component.CENTER_ALIGNMENT);
+
                     btn.addActionListener(e -> {
-                        boolean correct = quiz.checkAnswer(q, btn.getText());
-                        feedbackLabel.setText(correct ? "Correct!" : "Wrong!");
-                        currentIndex++;
-                        SwingUtilities.invokeLater(() -> showQuestion());
+                        boolean correct = quiz.checkAnswer(q, opt);
+
+                        if (correct) {
+                            btn.setBackground(Color.GREEN);
+                            btn.setForeground(Color.WHITE);
+                        } else {
+                            btn.setBackground(Color.RED);
+                            btn.setForeground(Color.WHITE);
+                        }
+
+                        for (Component comp : optionsPanel.getComponents()) {
+                            if (comp instanceof JButton) {
+                                comp.setEnabled(false);
+                            }
+                        }
+
+                        javax.swing.Timer timer = new javax.swing.Timer(1000, ev -> {
+                            currentIndex++;
+                            showQuestion();
+                        });
+                        timer.setRepeats(false);
+                        timer.start();
                     });
+
                     optionsPanel.add(btn);
+                    optionsPanel.add(Box.createRigidArea(new Dimension(0, 8)));
                 }
             }
 
         } else {
             // End of quiz
             double score = quiz.calculateScore();
-            questionLabel.setText("Quiz Finished!");
-            feedbackLabel.setText("Your score: " + score + "%");
-            quiz.displayFeedbackMessage(score);
+            String message = quiz.displayFeedbackMessage(score);
 
-            stopBackgroundMusic(); // stop music when quiz ends
+            questionLabel.setText("Quiz Finished!");
+            feedbackLabel.setForeground(Color.BLACK);
+            feedbackLabel.setBackground(Color.LIGHT_GRAY);
+            questionLabel.setText("Your score: " + score + "%<br>" + message + "</html>");
+
+            quiz.stopBackgroundMusic();
         }
+
 
         optionsPanel.revalidate();
         optionsPanel.repaint();
-    }
-
-    // Background music methods
-    private void playBackgroundMusic(String filepath) {
-        try {
-            AudioInputStream audioStream = AudioSystem.getAudioInputStream(new java.io.File(filepath));
-            clip = AudioSystem.getClip();
-            clip.open(audioStream);
-            clip.loop(Clip.LOOP_CONTINUOUSLY);
-        } catch (Exception e) {
-            System.out.println("Error playing BGM: " + e.getMessage());
-        }
-    }
-
-    private void stopBackgroundMusic() {
-        if (clip != null && clip.isRunning()) {
-            clip.stop();
-            clip.close();
-        }
     }
 
     public static void main(String[] args) {

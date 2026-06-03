@@ -48,14 +48,7 @@ public class Quiz {
         return questionBank;
     }
 
-    // Get the user's answer
-    public String getUserAnswer(){
-        Scanner scanner = new Scanner(System.in);
-        System.out.print("Your answer: ");
-        return scanner.nextLine();
-    }
-
-    //Check the user's answer and update the correct count 
+    // Check the user's answer and update the correct count 
     public boolean checkAnswer(Question question, String userAnswer) {
         boolean isCorrect = question.checkAnswer(userAnswer); // polymorphic call
         if (isCorrect) {
@@ -69,40 +62,21 @@ public class Quiz {
         return ((double) correctCount / questionBank.size()) * 100;
     }
 
-    //Display motivational message based on the user's performance
-    public void displayFeedbackMessage(double score){
+    //Return motivational message instead of printing
+    public String displayFeedbackMessage(double score) {
         if (score >= 80) {
-            System.out.println("Outstanding!");
+            return "Outstanding!";
         } else if (score >= 60) {
-            System.out.println("That's good!");
+            return "That's good!";
         } else if (score >= 40) {
-            System.out.println("Good try!");
+            return "Good try!";
         } else if (score >= 20) {
-            System.out.println("You can do better!");
+            return "You can do better!";
         } else {
-            System.out.println("Don't give up!");
+            return "Don't give up!";
         }
     }
-
-    public void startQuiz(){
-        int qNum = 1;
-        for (Question question : questionBank) {
-            System.out.println("Question " + qNum + ": ");
-            question.displayQuestion();
-           
-            String userAnswer = getUserAnswer();
-            boolean correct = checkAnswer(question, userAnswer);
-
-            System.out.println(correct ? "Correct!" : "Incorrect!");
-            System.out.println(); // Add a line break after each question for better readability
-            qNum++;
-        }
-
-        double score = calculateScore();
-        System.out.println("Your score: " + score + "%");
-        displayFeedbackMessage(score);
-    }
-
+    
     // Background music methods
     public void playBackgroundMusic (String filepath){
         try {
