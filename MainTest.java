@@ -1,5 +1,7 @@
 import javax.swing.*;
 import java.awt.*;
+import javax.swing.border.Border;
+
 
 public class MainTest extends JFrame {
 
@@ -36,6 +38,7 @@ public class MainTest extends JFrame {
         cardLayout.show(mainPanel, "LOGIN");
     }
 
+    // Login Panel
     private JPanel createLoginPanel() {
         JPanel panel = new JPanel(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();
@@ -43,7 +46,7 @@ public class MainTest extends JFrame {
         gbc.fill = GridBagConstraints.HORIZONTAL;
 
         JLabel titleLabel = new JLabel("Login", SwingConstants.CENTER);
-        titleLabel.setFont(new Font("Arial", Font.BOLD, 18));
+        titleLabel.setFont(new Font("Comic Sans", Font.BOLD, 18));
         gbc.gridx = 0; gbc.gridy = 0; gbc.gridwidth = 2;
         panel.add(titleLabel, gbc);
 
@@ -73,7 +76,11 @@ public class MainTest extends JFrame {
 
         loginBtn.addActionListener(e -> {
             // In a real app, validate credentials here
-            if (!userField.getText().trim().isEmpty() && passField.getPassword().length > 0) {
+            String user = userField.getText();
+            char[] pass = passField.getPassword();
+            String spass = new String(pass);
+            User currentuser = UserInt.read(user);
+            if (currentuser.login(spass)) {
                 cardLayout.show(mainPanel, "MENU");
                 ((JLabel) ((JPanel) menuPanel.getComponent(0)).getComponent(0))
                         .setText("Welcome, " + userField.getText() + "!");
@@ -116,8 +123,17 @@ public class MainTest extends JFrame {
         gbc.gridx = 1;
         panel.add(regConfirm, gbc);
 
+        String[] region = {"Asia", "Africa", "Europe", "North America", "South America", "Australia", "Antarctica"};
+ 
+        // Create a JComboBox
+        JComboBox<String> comboBox = new JComboBox<>(region);
+        gbc.gridx = 0; gbc.gridy = 4; gbc.gridwidth = 1;
+        panel.add(new JLabel("Region:"), gbc);
+        gbc.gridx = 1;
+        panel.add(comboBox, gbc);
+
         JButton regBtn = new JButton("Create Account");
-        gbc.gridx = 0; gbc.gridy = 4; gbc.gridwidth = 2;
+        gbc.gridx = 0; gbc.gridy = 5; gbc.gridwidth = 2;
         gbc.anchor = GridBagConstraints.CENTER;
         panel.add(regBtn, gbc);
 
