@@ -1,6 +1,6 @@
 // Libraries imported for file handling and data management
-import java.io.*;
 import java.awt.*;
+import java.io.*;
 import java.util.*;
 import javax.swing.*;
 import javax.swing.table.DefaultTableCellRenderer;
@@ -85,15 +85,31 @@ public class LeaderboardMain implements Leaderboard {
         });
     }
 
-    private JPanel createLeaderboardPanel() {
+    public JPanel getLeaderboardPanel(Runnable onBackToMenu) {
         JPanel panel = new JPanel(new BorderLayout(10, 10));
         panel.setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
 
+        JButton backButton = new JButton("Back to Menu");
+        backButton.addActionListener(e -> {
+            if (onBackToMenu != null) {
+                onBackToMenu.run();
+            }
+        });
+
         JLabel titleLabel = new JLabel("Leaderboard", SwingConstants.CENTER);
         titleLabel.setFont(new Font("Arial", Font.BOLD, 22));
-        panel.add(titleLabel, BorderLayout.NORTH);
 
-        String[] columns = {"Rank", "Username", "Score", "Badge", "Time Spent (seconds)"};
+        JLabel totalUsersLabel = new JLabel("Total Users: 0");
+        totalUsersLabel.setFont(new Font("Arial", Font.PLAIN, 14));
+
+        JPanel topPanel = new JPanel(new BorderLayout(10, 10));
+        topPanel.add(backButton, BorderLayout.WEST);
+        topPanel.add(titleLabel, BorderLayout.CENTER);
+        topPanel.add(totalUsersLabel, BorderLayout.EAST);
+
+        panel.add(topPanel, BorderLayout.NORTH);
+
+        String[] columns = {"Rank", "Username", "Score", "Badge", "Time (sec)"};
         DefaultTableModel model = new DefaultTableModel(columns, 0) {
             @Override
             public boolean isCellEditable(int row, int column) {
@@ -103,6 +119,8 @@ public class LeaderboardMain implements Leaderboard {
 
         try {
             ArrayList<String[]> records = loadLeaderboardRecords();
+            totalUsersLabel.setText("Total Users: " + user_count);
+
             int rank = 1;
             double previousScore = -1;
             int previousTimeSpent = -1;
@@ -134,6 +152,7 @@ public class LeaderboardMain implements Leaderboard {
         }
 
         JTable leaderboardTable = new JTable(model);
+
         DefaultTableCellRenderer rankRenderer = new DefaultTableCellRenderer() {
             @Override
             public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected,
@@ -173,14 +192,15 @@ public class LeaderboardMain implements Leaderboard {
         leaderboardTable.getColumnModel().getColumn(3).setPreferredWidth(100);
         leaderboardTable.getColumnModel().getColumn(4).setPreferredWidth(180);
 
-        JLabel totalUsersLabel = new JLabel("Total Users: " + user_count);
-        totalUsersLabel.setFont(new Font("Arial", Font.PLAIN, 14));
-        panel.add(totalUsersLabel, BorderLayout.SOUTH);
         panel.add(new JScrollPane(leaderboardTable), BorderLayout.CENTER);
 
         return panel;
     }
 
+    public JPanel getLeaderboardPanel() {
+        return getLeaderboardPanel(null);
+    }
+    
     @Override
     public void setScore(double score) {
         this.score = score;
@@ -261,7 +281,7 @@ public class LeaderboardMain implements Leaderboard {
         frame.setResizable(true);
         frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         frame.setLocationRelativeTo(null);
-        frame.add(createLeaderboardPanel());
+        frame.add(getLeaderboardPanel(null));
         frame.setVisible(true);
     }
 }

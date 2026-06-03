@@ -218,9 +218,20 @@ public class MainTest extends JFrame {
         });
 
         leaderboardButton.addActionListener(e -> {
-            // Add leaderboard navigation here
-        });
+            LeaderboardMain leaderboard = new LeaderboardMain();
 
+            mainPanel.removeAll();
+            mainPanel.add(leaderboard.getLeaderboardPanel(() -> {
+                mainPanel.removeAll();
+                mainPanel.add(menuPanel);
+                mainPanel.revalidate();
+                mainPanel.repaint();
+            }));
+
+            mainPanel.revalidate();
+            mainPanel.repaint();
+        });
+        
         return panel;
     }
     public static void main(String[] args) {
