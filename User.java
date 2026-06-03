@@ -3,9 +3,7 @@
 //Date Created : 29/5/2026
 //Description: Class to manage user register matters
 
-import java.io.FileReader;
-import java.io.FileWriter;
-import java.io.IOException;
+import java.io.*;
 
 public class User implements UserInt{
     private String username;
@@ -43,25 +41,20 @@ public class User implements UserInt{
     @Override
     public void create(){
         try {
-        FileWriter myWriter = new FileWriter("user.txt");
-        myWriter.write(this.username+"|"+this.password+"|"+this.region+"|");
-        myWriter.close();
-        System.out.println("Successfully wrote to the file.");
+            File file = new File("user.txt");
+            try(FileWriter myWriter = new FileWriter(file,true)){
+                if (file.length() > 0) {
+                    myWriter.write(System.lineSeparator());
+                }    
+                myWriter.write(this.username+"|"+this.password+"|"+this.region);
+                myWriter.close();
+                System.out.println("Successfully wrote to the file.");
+            }
         } catch (IOException e) {
             System.out.println("An error occurred.");
             e.printStackTrace();
         }
-    }
-
-    @Override
-    public void update(){
-
-    }
-    
-    @Override 
-    public void delete(){
-
-    }
+        }
 
     // Getter
     public String getUsername(){
