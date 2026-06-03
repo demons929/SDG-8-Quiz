@@ -1,6 +1,5 @@
-import javax.swing.*;
 import java.awt.*;
-
+import javax.swing.*;
 
 public class MainTest extends JFrame {
 
@@ -9,6 +8,7 @@ public class MainTest extends JFrame {
     private JPanel loginPanel, registerPanel, menuPanel;
     private User currentUser;
     private JLabel menuUsernameLabel;
+    private QuizGUI quizPanel;   // integrated quiz panel
 
     public MainTest() {
         // Main Frame for the app
@@ -19,7 +19,7 @@ public class MainTest extends JFrame {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
 
-        // CardLayout manages switching between panels(login, register, main, learning, quiz, leaderboard)
+        // CardLayout manages switching between panels
         cardLayout = new CardLayout();
         mainPanel = new JPanel(cardLayout);
 
@@ -27,8 +27,7 @@ public class MainTest extends JFrame {
         loginPanel = createLoginPanel();
         registerPanel = createRegisterPanel();
         menuPanel = createMainMenuPanel();
-        learningPanel = new EduContent(); 
-
+        EduContent learningPanel = new EduContent(); 
 
         mainPanel.add(loginPanel, "LOGIN");
         mainPanel.add(registerPanel, "REGISTER");
@@ -78,19 +77,24 @@ public class MainTest extends JFrame {
         panel.add(regLink, gbc);
 
         loginBtn.addActionListener(e -> {
-            // In a real app, validate credentials here
             String user = userField.getText();
             String spass = new String(passField.getPassword());
             
             if(user.isEmpty()||spass.isEmpty()){
                 JOptionPane.showMessageDialog(this,"Please fill in all fields.","Error", JOptionPane.ERROR_MESSAGE);
+                return;
             }
 
             currentUser = UserInt.read(user);
             if (currentUser != null && currentUser.login(spass)) {
                 cardLayout.show(mainPanel, "MENU");
                 menuUsernameLabel.setText("Username: " + currentUser.getUsername());
-            }else{
+
+                // ✅ Create quiz panel with the logged-in user
+                quizPanel = new QuizGUI(currentUser);
+                mainPanel.add(quizPanel, "QUIZ");
+
+            } else {
                 JOptionPane.showMessageDialog(this, "Your Username or Password is incorrect. Please try again.", "Error", JOptionPane.ERROR_MESSAGE);
             }
         });
@@ -100,7 +104,7 @@ public class MainTest extends JFrame {
         return panel;
     }
 
-    // Register
+    // Register Panel
     private JPanel createRegisterPanel() {
         JPanel panel = new JPanel(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();
@@ -112,21 +116,18 @@ public class MainTest extends JFrame {
         gbc.gridx = 0; gbc.gridy = 0; gbc.gridwidth = 2;
         panel.add(titleLabel, gbc);
 
-        // Username
         JTextField regUser = new JTextField(15);
         gbc.gridx = 0; gbc.gridy = 1; gbc.gridwidth = 1;
         panel.add(new JLabel("Username:"), gbc);
         gbc.gridx = 1;
         panel.add(regUser, gbc);
 
-        // password
         JPasswordField regPass = new JPasswordField(15);
         gbc.gridx = 0; gbc.gridy = 2; gbc.gridwidth = 1;
         panel.add(new JLabel("Password:"), gbc);
         gbc.gridx = 1;
         panel.add(regPass, gbc);
 
-        // password confirm
         JPasswordField regConfirm = new JPasswordField(15);
         gbc.gridx = 0; gbc.gridy = 3; gbc.gridwidth = 1;
         panel.add(new JLabel("Confirm:"), gbc);
@@ -134,8 +135,6 @@ public class MainTest extends JFrame {
         panel.add(regConfirm, gbc);
 
         String[] region = {"Asia", "Africa", "Europe", "North America", "South America", "Australia", "Antarctica"};
- 
-        // Create a JComboBox
         JComboBox<String> comboBox = new JComboBox<>(region);
         gbc.gridx = 0; gbc.gridy = 4; gbc.gridwidth = 1;
         panel.add(new JLabel("Region:"), gbc);
@@ -175,6 +174,7 @@ public class MainTest extends JFrame {
         return panel;
     }
 
+    // Main Menu Panel
     private JPanel createMainMenuPanel() {
         JPanel panel = new JPanel(new BorderLayout());
         JPanel userInfoPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
@@ -202,28 +202,28 @@ public class MainTest extends JFrame {
             currentUser=null;
             menuUsernameLabel.setText("Username: Not Logged In");
             cardLayout.show(mainPanel,"LOGIN");
-        }
-        );
+        });
 
         learnButton.addActionListener(e -> {
             cardLayout.show(mainPanel, "LEARNING");
         });
 
         quizButton.addActionListener(e -> {
-            // Add the quiz navigation here
+            if (quizPanel != null) {
+                cardLayout.show(mainPanel, "QUIZ");
+                quizPanel.startQuiz();   // start music + reset quiz
+            } else {
+                JOptionPane.showMessageDialog(this, "Please login first to access the quiz.", "Error", JOptionPane.ERROR_MESSAGE);
+            }
         });
 
         leaderboardButton.addActionListener(e -> {
-            // Add the leaderboard navigation here
+            // Add leaderboard navigation here
         });
-
-        quitButton.addActionListener(e -> System.exit(0));
 
         return panel;
     }
-
     public static void main(String[] args) {
-        // Swing should run on the Event Dispatch Thread
         SwingUtilities.invokeLater(() -> new MainTest().setVisible(true));
     }
 }
