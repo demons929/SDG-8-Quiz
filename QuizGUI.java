@@ -5,6 +5,7 @@ import javax.swing.*;
 public class QuizGUI extends JFrame {
     private Quiz quiz;
     private int currentIndex = 0;
+    private long quizStartTime;
 
     private JLabel questionLabel;
     private JPanel optionsPanel;
@@ -45,6 +46,7 @@ public class QuizGUI extends JFrame {
         quiz.playBackgroundMusic("kahoot.wav");
 
         // Show first question
+        quizStartTime = System.currentTimeMillis();
         showQuestion();
     }
 
@@ -164,11 +166,14 @@ public class QuizGUI extends JFrame {
             // End of quiz
             double score = quiz.calculateScore();
             String message = quiz.displayFeedbackMessage(score);
+            int timeSpentSeconds = (int) ((System.currentTimeMillis() - quizStartTime) / 1000);
 
             questionLabel.setText("Quiz Finished!");
             feedbackLabel.setForeground(Color.BLACK);
             feedbackLabel.setBackground(Color.LIGHT_GRAY);
-            questionLabel.setText("Your score: " + score + "%<br>" + message + "</html>");
+            questionLabel.setText("Your score: " + score + "%<br>"
+                    + "Time spent: " + timeSpentSeconds + " seconds<br>"
+                    + message);
 
             quiz.stopBackgroundMusic();
         }
