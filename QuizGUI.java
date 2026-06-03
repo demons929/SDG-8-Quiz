@@ -6,12 +6,19 @@ public class QuizGUI extends JFrame {
     private Quiz quiz;
     private int currentIndex = 0;
     private long quizStartTime;
+    private String username;
 
     private JLabel questionLabel;
     private JPanel optionsPanel;
     private JLabel feedbackLabel;
 
     public QuizGUI() {
+        this(null);
+    }
+
+    public QuizGUI(String username) {
+        this.username = username;
+
         // Smartphone-style frame size
         setTitle("Shieldy Quiz");
         setSize(440, 856);
@@ -167,6 +174,13 @@ public class QuizGUI extends JFrame {
             double score = quiz.calculateScore();
             String message = quiz.displayFeedbackMessage(score);
             int timeSpentSeconds = (int) ((System.currentTimeMillis() - quizStartTime) / 1000);
+
+            if (username != null && !username.trim().isEmpty()) {
+                LeaderboardMain leaderboard = new LeaderboardMain();
+                leaderboard.setScore((int) Math.round(score));
+                leaderboard.setTimeSpent(timeSpentSeconds);
+                leaderboard.saveProgress(username);
+            }
 
             questionLabel.setText("Quiz Finished!");
             feedbackLabel.setForeground(Color.BLACK);

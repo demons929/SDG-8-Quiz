@@ -1,6 +1,10 @@
 // Libraries imported for file handling and data management
 import java.io.*;
+import java.awt.*;
 import java.util.*;
+import javax.swing.*;
+import javax.swing.table.DefaultTableCellRenderer;
+import javax.swing.table.DefaultTableModel;
 
 // Part: Leaderboard
 // Created by: JACKY BONG CHUN WUI (15-5-2026)
@@ -11,7 +15,7 @@ public class LeaderboardMain implements Leaderboard {
     private String badge;
     private int time_spent;
     private int user_count;
-    private static final String LEADERBOARD_FILE_NAME = "leaderboard.txt";
+    private static final String USER_FILE_NAME = "user.txt";
 
     // Constructor to initialize the user progress
     public LeaderboardMain() {
@@ -22,17 +26,161 @@ public class LeaderboardMain implements Leaderboard {
     }
 
     // Helper method to get file that saved all user progress while preserving the path
-    private File getLeaderboardFile() {
-        return new File(LEADERBOARD_FILE_NAME);
+    private File getUserFile() {
+        return new File(USER_FILE_NAME);
     }
 
-    // Currently unused
-    @Override
-    public int getScore() {
-        return score;
+    private String[] createLeaderboardRecord(String line) {
+        String[] data = line.split("\\|", -1);
+
+        if (data.length < 1 || data[0].trim().isEmpty()) {
+            return null;
+        }
+
+        String username = data[0].trim();
+        if (data.length < 6 || data[3].trim().isEmpty() || data[4].trim().isEmpty() || data[5].trim().isEmpty()) {
+            return null;
+        }
+
+        String savedScore = data[3].trim();
+        String savedBadge = data[4].trim();
+        String savedTimeSpent = data[5].trim();
+
+        return new String[] {username, savedScore, savedBadge, savedTimeSpent};
     }
 
-    // Currently unused
+    private ArrayList<String[]> loadLeaderboardRecords() throws FileNotFoundException {
+        File file = getUserFile();
+        Scanner scanner = new Scanner(file);
+        ArrayList<String[]> records = new ArrayList<>();
+
+        while (scanner.hasNextLine()) {
+            String[] record = createLeaderboardRecord(scanner.nextLine());
+
+            if (record != null) {
+                records.add(record);
+            }
+        }
+
+        scanner.close();
+        user_count = records.size();
+        sortLeaderboardRecords(records);
+        return records;
+    }
+
+    private void sortLeaderboardRecords(ArrayList<String[]> records) {
+        // Sort by score first, then by time_spent, if not then same rank
+        // trim() used to remove spaces to prevent NumberFormatException
+        records.sort((a, b) -> {
+            int scoreA = Integer.parseInt(a[1].trim());
+            int scoreB = Integer.parseInt(b[1].trim());
+            int timeSpentA = Integer.parseInt(a[3].trim());
+            int timeSpentB = Integer.parseInt(b[3].trim());
+
+            if (scoreB != scoreA) {
+                return scoreB - scoreA;
+            } else {
+                return timeSpentA - timeSpentB;
+            }
+        });
+    }
+
+    private JPanel createLeaderboardPanel() {
+        JPanel panel = new JPanel(new BorderLayout(10, 10));
+        panel.setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
+
+        JLabel titleLabel = new JLabel("Leaderboard", SwingConstants.CENTER);
+        titleLabel.setFont(new Font("Arial", Font.BOLD, 22));
+        panel.add(titleLabel, BorderLayout.NORTH);
+
+        String[] columns = {"Rank", "Username", "Score", "Badge", "Time Spent (seconds)"};
+        DefaultTableModel model = new DefaultTableModel(columns, 0) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+
+        try {
+            ArrayList<String[]> records = loadLeaderboardRecords();
+            int rank = 1;
+            int previousScore = -1;
+            int previousTimeSpent = -1;
+
+            for (int i = 0; i < records.size(); i++) {
+                String[] data = records.get(i);
+                int currentScore = Integer.parseInt(data[1].trim());
+                int currentTimeSpent = Integer.parseInt(data[3].trim());
+
+                if (i > 0 && (currentScore != previousScore || currentTimeSpent != previousTimeSpent)) {
+                    rank = i + 1;
+                }
+
+                model.addRow(new Object[] {
+                    rank,
+                    data[0].trim(),
+                    data[1].trim(),
+                    data[2].trim(),
+                    data[3].trim()
+                });
+
+                previousScore = currentScore;
+                previousTimeSpent = currentTimeSpent;
+            }
+        } catch (FileNotFoundException e) {
+            model.addRow(new Object[] {"", "No user file found yet.", "", "", ""});
+        } catch (NumberFormatException e) {
+            model.addRow(new Object[] {"", "Invalid score or time spent data in user file.", "", "", ""});
+        }
+
+        JTable leaderboardTable = new JTable(model);
+        DefaultTableCellRenderer rankRenderer = new DefaultTableCellRenderer() {
+            @Override
+            public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected,
+                    boolean hasFocus, int row, int column) {
+                Component component = super.getTableCellRendererComponent(
+                        table, value, isSelected, hasFocus, row, column);
+
+                if (!isSelected) {
+                    Object rankValue = table.getValueAt(row, 0);
+
+                    if ("1".equals(String.valueOf(rankValue))) {
+                        component.setBackground(new Color(255, 232, 130));
+                    } else if ("2".equals(String.valueOf(rankValue))) {
+                        component.setBackground(new Color(220, 228, 236));
+                    } else if ("3".equals(String.valueOf(rankValue))) {
+                        component.setBackground(new Color(225, 184, 139));
+                    } else {
+                        component.setBackground(Color.WHITE);
+                    }
+
+                    component.setForeground(Color.BLACK);
+                }
+
+                return component;
+            }
+        };
+
+        leaderboardTable.setFont(new Font("Arial", Font.PLAIN, 14));
+        leaderboardTable.setRowHeight(28);
+        leaderboardTable.setAutoResizeMode(JTable.AUTO_RESIZE_ALL_COLUMNS);
+        leaderboardTable.setDefaultRenderer(Object.class, rankRenderer);
+        leaderboardTable.getTableHeader().setFont(new Font("Arial", Font.BOLD, 14));
+        leaderboardTable.getTableHeader().setReorderingAllowed(false);
+        leaderboardTable.getColumnModel().getColumn(0).setPreferredWidth(70);
+        leaderboardTable.getColumnModel().getColumn(1).setPreferredWidth(140);
+        leaderboardTable.getColumnModel().getColumn(2).setPreferredWidth(80);
+        leaderboardTable.getColumnModel().getColumn(3).setPreferredWidth(100);
+        leaderboardTable.getColumnModel().getColumn(4).setPreferredWidth(180);
+
+        JLabel totalUsersLabel = new JLabel("Total Users: " + user_count);
+        totalUsersLabel.setFont(new Font("Arial", Font.PLAIN, 14));
+        panel.add(totalUsersLabel, BorderLayout.SOUTH);
+        panel.add(new JScrollPane(leaderboardTable), BorderLayout.CENTER);
+
+        return panel;
+    }
+
     @Override
     public void setScore(int score) {
         this.score = score;
@@ -44,24 +192,7 @@ public class LeaderboardMain implements Leaderboard {
         this.time_spent = time_spent;
     }
 
-    @Override
-    public int getTimeSpent() {
-        return time_spent;
-    }
-
-    @Override
-    public int getUserCount() {
-        return user_count;
-    }
-
-    // Currently unused
-    @Override
-    public String getBadge() {
-        return badge;
-    }
-
-    @Override
-    public String assignBadge() {
+    private String assignBadge() {
         if (score >= 80) {
             badge = "Diamond";
         } else if (score >= 60) {
@@ -76,29 +207,46 @@ public class LeaderboardMain implements Leaderboard {
         return badge;
     }
 
-    // Unused method
-    @Override
-    public String getMotivationalMessage() {
-        if (score >= 80) {
-            return "Outstanding";
-        } else if (score >= 60) {
-            return "That's good";
-        } else if (score >= 40) {
-            return "Good try!";
-        } else if (score >= 20) {
-            return "You can do better";
-        } else {
-            return "Don't give up";
-        }
-    }
-
-    // Currently unused
     @Override
     public void saveProgress(String username) {
-        File file = getLeaderboardFile();
+        File file = getUserFile();
+        ArrayList<String> lines = new ArrayList<>();
+        boolean userFound = false;
 
-        try (FileWriter writer = new FileWriter(file, true)) {
-            writer.write(username + "," + score + "," + badge + "," + time_spent + "\n");
+        try {
+            if (file.exists()) {
+                try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+                    String line;
+
+                    while ((line = reader.readLine()) != null) {
+                        String[] data = line.split("\\|", -1);
+
+                        if (data.length >= 1 && data[0].trim().equals(username)) {
+                            String password = data.length > 1 ? data[1] : "";
+                            String region = data.length > 2 ? data[2] : "";
+                            lines.add(username + "|" + password + "|" + region + "|" + score + "|" + badge + "|" + time_spent);
+                            userFound = true;
+                        } else {
+                            lines.add(line);
+                        }
+                    }
+                }
+            }
+
+            if (!userFound) {
+                lines.add(username + "|||" + score + "|" + badge + "|" + time_spent);
+            }
+
+            try (FileWriter writer = new FileWriter(file, false)) {
+                for (int i = 0; i < lines.size(); i++) {
+                    writer.write(lines.get(i));
+
+                    if (i < lines.size() - 1) {
+                        writer.write(System.lineSeparator());
+                    }
+                }
+            }
+
             System.out.println("Progress saved successfully.");
         } catch(IOException e) {
             System.out.println("An error occured. Progress does not saved.");
@@ -106,72 +254,14 @@ public class LeaderboardMain implements Leaderboard {
     }
 
     @Override
-    public void displayLeaderboard() {
-        try {
-            File file = getLeaderboardFile();
-            Scanner scanner = new Scanner(file);
-
-            ArrayList<String[]> records = new ArrayList<>();
-
-            while (scanner.hasNextLine()) {
-                String line = scanner.nextLine();
-                String[] data = line.split(",");
-
-                if (data.length == 4) {
-                    records.add(data);
-                }
-            }
-
-            scanner.close();
-
-            user_count = records.size();
-
-            // Sort by score first, then by time_spent, if not then same rank
-            // trim() used to remove spaces to prevent NumberFormatException
-            records.sort((a, b) -> {
-                int scoreA = Integer.parseInt(a[1].trim());
-                int scoreB = Integer.parseInt(b[1].trim());
-                int timeSpentA = Integer.parseInt(a[3].trim());
-                int timeSpentB = Integer.parseInt(b[3].trim());
-
-                if (scoreB != scoreA) {
-                    return scoreB - scoreA;
-                } else {
-                    return timeSpentA - timeSpentB;
-                }
-            });
-
-            System.out.println("\n===== Leaderboard =====");
-            System.out.println("Total Users: " + user_count);
-
-            int rank = 1;
-            int previousScore = -1;
-            int previousTimeSpent = -1;
-
-            for (int i = 0; i < records.size(); i++) {
-                String[] data = records.get(i);
-                int currentScore = Integer.parseInt(data[1].trim());
-                int currentTimeSpent = Integer.parseInt(data[3].trim());
-
-                if (i > 0 && (currentScore != previousScore || currentTimeSpent != previousTimeSpent)) {
-                    rank = i + 1;
-                }
-
-                System.out.println("Rank " + rank);
-                System.out.println("Username: " + data[0].trim());
-                System.out.println("Score: " + data[1].trim());
-                System.out.println("Badge: " + data[2].trim());
-                System.out.println("Time Spent: " + data[3].trim());
-                System.out.println("-----------------------");
-
-                previousScore = currentScore;
-                previousTimeSpent = currentTimeSpent;
-            }
-
-        } catch (FileNotFoundException e) {
-            System.out.println("No leaderboard file found yet.");
-        } catch (NumberFormatException e) {
-            System.out.println("Invalid score or time spent data in leaderboard file.");
-        }
+    public void displayLeaderboardGUI() {
+        JFrame frame = new JFrame("Shieldy Leaderboard");
+        frame.setSize(620, 856);
+        frame.setMinimumSize(new Dimension(560, 400));
+        frame.setResizable(true);
+        frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        frame.setLocationRelativeTo(null);
+        frame.add(createLeaderboardPanel());
+        frame.setVisible(true);
     }
 }

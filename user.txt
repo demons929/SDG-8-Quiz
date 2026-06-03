@@ -1,5 +1,6 @@
+
 admin|admin123|Asia
-john_doe|password123|Europe
+john_doe|password123|Europe|90|Diamond|65
 cyber_student|shieldy2024|Asia
 test_user|qwerty456|Asia
 demo_account|demo789|Asia
