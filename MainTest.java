@@ -1,6 +1,5 @@
 import javax.swing.*;
 import java.awt.*;
-import javax.swing.border.Border;
 
 
 public class MainTest extends JFrame {
@@ -96,6 +95,7 @@ public class MainTest extends JFrame {
         return panel;
     }
 
+    // Register
     private JPanel createRegisterPanel() {
         JPanel panel = new JPanel(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();
@@ -107,18 +107,21 @@ public class MainTest extends JFrame {
         gbc.gridx = 0; gbc.gridy = 0; gbc.gridwidth = 2;
         panel.add(titleLabel, gbc);
 
+        // Username
         JTextField regUser = new JTextField(15);
         gbc.gridx = 0; gbc.gridy = 1; gbc.gridwidth = 1;
         panel.add(new JLabel("Username:"), gbc);
         gbc.gridx = 1;
         panel.add(regUser, gbc);
 
+        // password
         JPasswordField regPass = new JPasswordField(15);
         gbc.gridx = 0; gbc.gridy = 2; gbc.gridwidth = 1;
         panel.add(new JLabel("Password:"), gbc);
         gbc.gridx = 1;
         panel.add(regPass, gbc);
 
+        // password confirm
         JPasswordField regConfirm = new JPasswordField(15);
         gbc.gridx = 0; gbc.gridy = 3; gbc.gridwidth = 1;
         panel.add(new JLabel("Confirm:"), gbc);
@@ -154,6 +157,9 @@ public class MainTest extends JFrame {
             } else if (!pass.equals(confirm)) {
                 JOptionPane.showMessageDialog(this, "Passwords do not match.", "Error", JOptionPane.ERROR_MESSAGE);
             } else {
+                String user = regUser.getText();
+                User reg = new User(user,pass, (String)comboBox.getSelectedItem());
+                reg.register(user, pass, confirm);
                 JOptionPane.showMessageDialog(this, "Account created successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
                 cardLayout.show(mainPanel, "LOGIN");
             }
