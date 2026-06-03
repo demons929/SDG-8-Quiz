@@ -6,7 +6,9 @@ public class MainTest extends JFrame {
 
     private CardLayout cardLayout;
     private JPanel mainPanel;
-    private JPanel loginPanel, registerPanel, menuPanel, learningPanel, quizPanel;
+    private JPanel loginPanel, registerPanel, menuPanel;
+    private User currentUser;
+    private JLabel menuUsernameLabel;
 
     public MainTest() {
         // Main Frame for the app
@@ -76,15 +78,18 @@ public class MainTest extends JFrame {
         loginBtn.addActionListener(e -> {
             // In a real app, validate credentials here
             String user = userField.getText();
-            char[] pass = passField.getPassword();
-            String spass = new String(pass);
-            User currentuser = UserInt.read(user);
-            if (currentuser.login(spass)) {
+            String spass = new String(passField.getPassword());
+            
+            if(user.isEmpty()||spass.isEmpty()){
+                JOptionPane.showMessageDialog(this,"Please fill in all fields.","Error", JOptionPane.ERROR_MESSAGE);
+            }
+
+            currentUser = UserInt.read(user);
+            if (currentUser != null && currentUser.login(spass)) {
                 cardLayout.show(mainPanel, "MENU");
-                ((JLabel) ((JPanel) menuPanel.getComponent(0)).getComponent(0))
-                        .setText("Welcome, " + userField.getText() + "!");
-            } else {
-                JOptionPane.showMessageDialog(this, "Please fill in all fields.", "Error", JOptionPane.ERROR_MESSAGE);
+                menuUsernameLabel.setText("Username: " + currentUser.getUsername());
+            }else{
+                JOptionPane.showMessageDialog(this, "Your Username or Password is incorrect. Please try again.", "Error", JOptionPane.ERROR_MESSAGE);
             }
         });
 
@@ -170,24 +175,33 @@ public class MainTest extends JFrame {
 
     private JPanel createMainMenuPanel() {
         JPanel panel = new JPanel(new BorderLayout());
-        JLabel welcomeLabel = new JLabel("Welcome, User!", SwingConstants.CENTER);
-        welcomeLabel.setFont(new Font("Arial", Font.PLAIN, 20));
-        panel.add(welcomeLabel, BorderLayout.CENTER);
+        JPanel userInfoPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        menuUsernameLabel = new JLabel("Username: Not Logged In");
+        userInfoPanel.add(menuUsernameLabel);
+        JButton logoutBtn = new JButton("Logout");
+        JPanel topPanel = new JPanel(new BorderLayout());
+        topPanel.add(userInfoPanel, BorderLayout.WEST);
+        topPanel.add(logoutBtn, BorderLayout.EAST);
+        panel.add(topPanel,BorderLayout.NORTH);
 
         JButton learnButton = new JButton("Learn");
         JButton quizButton = new JButton("Quiz");
         JButton leaderboardButton = new JButton("Leaderboard");
-        JButton quitButton = new JButton("Quit");
-        JButton logoutBtn = new JButton("Logout");
-        JPanel btnPanel = new JPanel();
-        btnPanel.add(logoutBtn);
+
+        JPanel btnPanel = new JPanel(new GridLayout(4,1,10,10));
         btnPanel.add(learnButton);
         btnPanel.add(quizButton);
         btnPanel.add(leaderboardButton);
-        btnPanel.add(quitButton);
-        panel.add(btnPanel, BorderLayout.SOUTH);
+        panel.add(btnPanel,BorderLayout.CENTER);
 
-        logoutBtn.addActionListener(e -> cardLayout.show(mainPanel, "LOGIN"));
+        logoutBtn.addActionListener(e -> {
+            if (currentUser !=null) 
+                currentUser.logout();
+            currentUser=null;
+            menuUsernameLabel.setText("Username: Not Logged In");
+            cardLayout.show(mainPanel,"LOGIN");
+        }
+        );
 
         learnButton.addActionListener(e -> {
             // Add the navigation to Edu Content here
