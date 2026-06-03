@@ -60,6 +60,18 @@ public class Quiz {
         }
         return isCorrect;
     }
+
+    public boolean checkAnswer(Question question, Set<String> userSelections) {
+        if (!(question instanceof MSQ)) {
+            return false;
+        }
+
+        boolean isCorrect = ((MSQ) question).checkAnswer(userSelections);
+        if (isCorrect) {
+            correctCount++;
+        }
+        return isCorrect;
+    }
     
     // Calculate the user's score in percentage
     public double calculateScore(){
