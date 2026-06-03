@@ -10,3 +10,4 @@ w|qwer|Australia
 baby|babe|Asia
 we|they|Europe
 them|they|Europe
+abc|def|South America

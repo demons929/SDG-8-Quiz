@@ -169,7 +169,7 @@ public class QuizGUI extends JFrame {
                 }
             }
 
-        } else {
+            } else {
             // End of quiz
             double score = quiz.calculateScore();
             String message = quiz.displayFeedbackMessage(score);
@@ -181,6 +181,38 @@ public class QuizGUI extends JFrame {
                 leaderboard.setTimeSpent(timeSpentSeconds);
                 leaderboard.saveProgress(username);
             }
+            // Clear old components
+            getContentPane().removeAll();
+
+            // Create a panel to hold everything centered
+            JPanel resultPanel = new JPanel();
+            resultPanel.setLayout(new BoxLayout(resultPanel, BoxLayout.Y_AXIS));
+            resultPanel.setAlignmentX(Component.CENTER_ALIGNMENT);
+            resultPanel.setAlignmentY(Component.CENTER_ALIGNMENT);
+
+            // Center everything vertically
+            resultPanel.setBorder(BorderFactory.createEmptyBorder(250, 0, 0, 0)); // adjust top padding
+
+            // "Quiz Finished!" label
+            JLabel finishLabel = new JLabel("Quiz Finished!", SwingConstants.CENTER);
+            finishLabel.setFont(new Font("Arial", Font.BOLD, 22));
+            finishLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+            resultPanel.add(finishLabel);
+            resultPanel.add(Box.createRigidArea(new Dimension(0, 20)));
+
+            // Score + message text area
+            JTextArea resultArea = new JTextArea("Your score: " + score + "%\n" + message);
+            resultArea.setEditable(false);
+            resultArea.setLineWrap(true);
+            resultArea.setWrapStyleWord(true);
+            resultArea.setFont(new Font("Arial", Font.BOLD, 17));
+            resultArea.setBackground(getContentPane().getBackground());
+            resultArea.setAlignmentX(Component.CENTER_ALIGNMENT);
+            resultArea.setMaximumSize(new Dimension(160, 250));
+            resultPanel.add(resultArea);
+
+            // Add to center of frame
+            add(resultPanel, BorderLayout.CENTER);
 
             // Clear old components
             getContentPane().removeAll();
