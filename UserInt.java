@@ -1,9 +1,4 @@
-import java.io.BufferedReader;
-import java.io.File;
-import java.io.FileReader;
-import java.io.FileWriter;
-import java.io.IOException;
-import java.io.RandomAccessFile;
+import java.io.*;
 
 public interface UserInt {
     Boolean login(String pass);
@@ -27,7 +22,4 @@ public interface UserInt {
         }
         return null;
     }
-
-    void update();
-    void delete();
 }
