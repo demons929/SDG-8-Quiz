@@ -5,39 +5,43 @@ public class MSQ extends Question {
 
     public MSQ(String questionText, String[] options, String[] correctAnswers) {
         super(questionText, options);
-        this.correctAnswers = new HashSet<>(Arrays.asList(correctAnswers));
+        this.correctAnswers = new HashSet<>();
+        for (String ans : correctAnswers) {
+            this.correctAnswers.add(ans.trim());
+        }
     }
-
     @Override
     public void displayQuestion() {
-        System.out.println(questionText);
-        char label = 'a';
-        for (String option : options) {
-            System.out.println(label + ") " + option);
-            label++;
+        System.out.println(getQuestionText());
+        String[] options = getOptions();
+        for (int i = 0; i < options.length; i++) {
+            System.out.println((char)('A' + i) + ". " + options[i]);
         }
-        System.out.println("Select all that apply (Example: a,c)");
+        System.out.println("Select all correct answers (multiple allowed).");
     }
 
+    // Console version: user types "a,c" or "Paris,London"
     @Override
     public boolean checkAnswer(String userAnswer) {
-        //When user input is empty or null, return false immediately to avoid errors.
-        if (userAnswer == null || userAnswer.trim().isEmpty()) {
-            return false; 
-        }
-        // Split user input into set of letters.
+        String[] parts = userAnswer.split(",");
         Set<String> userSet = new HashSet<>();
-        for (String p : userAnswer.split(",")) {
-            userSet.add(p.trim().toLowerCase());
+        for (String p : parts) {
+            userSet.add(p.trim());
         }
-
-        // Split stored correctAnswer into set of letters.
-        Set<String> correctSet = new HashSet<>();
-        for (String p : correctAnswers) {
-            correctSet.add(p.trim().toLowerCase());
-        }
-
-        return userSet.equals(correctSet); // exact match required.
+        return userSet.equals(correctAnswers);
     }
 
+    // GUI version: user selects checkboxes
+    public boolean checkAnswer(Set<String> userSelections) {
+        return userSelections.equals(correctAnswers);
+    }
+
+    // Optional: partial credit support
+    public double checkPartial(Set<String> userSelections) {
+        int correctMatches = 0;
+        for (String ans : correctAnswers) {
+            if (userSelections.contains(ans)) correctMatches++;
+        }
+        return (double) correctMatches / correctAnswers.size();
+    }
 }
