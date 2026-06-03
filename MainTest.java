@@ -24,11 +24,13 @@ public class MainTest extends JFrame {
         loginPanel = createLoginPanel();
         registerPanel = createRegisterPanel();
         menuPanel = createMainMenuPanel();
+        learningPanel = new EduContent(); 
 
 
         mainPanel.add(loginPanel, "LOGIN");
         mainPanel.add(registerPanel, "REGISTER");
         mainPanel.add(menuPanel, "MENU");
+        mainPanel.add(learningPanel, "LEARNING");
 
         add(mainPanel);
         
@@ -168,7 +170,7 @@ public class MainTest extends JFrame {
         logoutBtn.addActionListener(e -> cardLayout.show(mainPanel, "LOGIN"));
 
         learnButton.addActionListener(e -> {
-            // Add the navigation to Edu Content here
+            cardLayout.show(mainPanel, "LEARNING");
         });
 
         quizButton.addActionListener(e -> {
