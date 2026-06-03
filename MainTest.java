@@ -197,6 +197,8 @@ public class MainTest extends JFrame {
             // Add the leaderboard navigation here
         });
 
+        quitButton.addActionListener(e -> System.exit(0));
+
         return panel;
     }
 
