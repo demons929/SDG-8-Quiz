@@ -26,7 +26,11 @@ public class Quiz {
                     question = new TrueFalse(questionText, correctAnswer);
                 } else if (type.equalsIgnoreCase("MSQ")) {
                     String[] correctAnswers = correctAnswer.split(",");
-                    question = new MSQ(questionText, options, correctAnswers);
+                    Set<String> correctAnswersSet = new HashSet<>();
+                    for (String ans : correctAnswers) {
+                        correctAnswersSet.add(ans.trim());
+                    }
+                    question = new MSQ(questionText, options, correctAnswersSet);
                 }
 
                 if (question != null) {

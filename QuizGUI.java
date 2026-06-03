@@ -1,6 +1,5 @@
 import java.awt.*;
 import java.util.*;
-import javax.sound.sampled.*;
 import javax.swing.*;
 
 public class QuizGUI extends JFrame {
@@ -10,8 +9,6 @@ public class QuizGUI extends JFrame {
     private JLabel questionLabel;
     private JPanel optionsPanel;
     private JLabel feedbackLabel;
-
-    private Clip clip; // background music
 
     public QuizGUI() {
         // Smartphone-style frame size
