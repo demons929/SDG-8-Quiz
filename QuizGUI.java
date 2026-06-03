@@ -5,12 +5,20 @@ import javax.swing.*;
 public class QuizGUI extends JFrame {
     private Quiz quiz;
     private int currentIndex = 0;
+    private long quizStartTime;
+    private String username;
 
     private JLabel questionLabel;
     private JPanel optionsPanel;
     private JLabel feedbackLabel;
 
     public QuizGUI() {
+        this(null);
+    }
+
+    public QuizGUI(String username) {
+        this.username = username;
+
         // Smartphone-style frame size
         setTitle("Shieldy Quiz");
         setSize(440, 856);
@@ -45,6 +53,7 @@ public class QuizGUI extends JFrame {
         quiz.playBackgroundMusic("kahoot.wav");
 
         // Show first question
+        quizStartTime = System.currentTimeMillis();
         showQuestion();
     }
 
@@ -99,7 +108,7 @@ public class QuizGUI extends JFrame {
                 optionsPanel.add(submitBtn);
 
                 submitBtn.addActionListener(e -> {
-                    boolean correct = ((MSQ) q).checkAnswer(userSelections);
+                    boolean correct = quiz.checkAnswer(q, userSelections);
 
                     if (correct) {
                         submitBtn.setBackground(Color.GREEN);
@@ -164,7 +173,14 @@ public class QuizGUI extends JFrame {
             // End of quiz
             double score = quiz.calculateScore();
             String message = quiz.displayFeedbackMessage(score);
+            int timeSpentSeconds = (int) ((System.currentTimeMillis() - quizStartTime) / 1000);
 
+            if (username != null && !username.trim().isEmpty()) {
+                LeaderboardMain leaderboard = new LeaderboardMain();
+                leaderboard.setScore(score);
+                leaderboard.setTimeSpent(timeSpentSeconds);
+                leaderboard.saveProgress(username);
+            }
             // Clear old components
             getContentPane().removeAll();
 
@@ -198,6 +214,40 @@ public class QuizGUI extends JFrame {
             // Add to center of frame
             add(resultPanel, BorderLayout.CENTER);
 
+            // Clear old components
+            getContentPane().removeAll();
+
+            // Create a panel to hold everything centered
+            JPanel resultPanel = new JPanel();
+            resultPanel.setLayout(new BoxLayout(resultPanel, BoxLayout.Y_AXIS));
+            resultPanel.setAlignmentX(Component.CENTER_ALIGNMENT);
+            resultPanel.setAlignmentY(Component.CENTER_ALIGNMENT);
+
+            // Center everything vertically
+            resultPanel.setBorder(BorderFactory.createEmptyBorder(250, 0, 0, 0)); // adjust top padding
+
+            // "Quiz Finished!" label
+            JLabel finishLabel = new JLabel("Quiz Finished!", SwingConstants.CENTER);
+            finishLabel.setFont(new Font("Arial", Font.BOLD, 22));
+            finishLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+            resultPanel.add(finishLabel);
+            resultPanel.add(Box.createRigidArea(new Dimension(0, 20)));
+
+            // Score + time + message text area
+            JTextArea resultArea = new JTextArea("Your score: " + score + "%\n"
+                    + "Time spent: " + timeSpentSeconds + " seconds\n"
+                    + message);
+            resultArea.setEditable(false);
+            resultArea.setLineWrap(true);
+            resultArea.setWrapStyleWord(true);
+            resultArea.setFont(new Font("Arial", Font.BOLD, 17));
+            resultArea.setBackground(getContentPane().getBackground());
+            resultArea.setAlignmentX(Component.CENTER_ALIGNMENT);
+            resultArea.setMaximumSize(new Dimension(160, 250));
+            resultPanel.add(resultArea);
+
+            // Add to center of frame
+            add(resultPanel, BorderLayout.CENTER);
             quiz.stopBackgroundMusic();
 
             revalidate();

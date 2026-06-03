@@ -4,17 +4,8 @@
 
 public interface Leaderboard {
 
-    void setScore(int score);
-    int getScore();
-
+    void setScore(double score);
     void setTimeSpent(int time_spent);
-    int getTimeSpent();
-    int getUserCount();
-
-    String getBadge();
-    String assignBadge();
-    String getMotivationalMessage();
-
     void saveProgress(String username);
-    void displayLeaderboard();
+    void displayLeaderboardGUI();
 }
