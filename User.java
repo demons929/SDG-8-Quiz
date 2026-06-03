@@ -3,6 +3,7 @@
 //Date Created : 29/5/2026
 //Description: Class to manage user register matters
 
+import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 
@@ -17,11 +18,18 @@ public class User implements UserInt{
         setUsername(username);
         setPass(password);
         setregion(region);
+        this.logged_in = false;
     }
+
     @Override
     public Boolean login(String pass){
-        return password==pass;
+        if(this.password !=null && this.password.equals(pass)){
+            this.logged_in = true;
+            return true;
+        }
+        return false;
     }
+
     @Override
     public void register(String name, String pass,String region){
         this.create();
@@ -29,12 +37,7 @@ public class User implements UserInt{
 
     @Override
     public void logout(){
-        setLogged(false);
-    }
-
-    @Override
-    public void update(){
-
+        this.setLogged(false);
     }
 
     @Override
@@ -48,6 +51,16 @@ public class User implements UserInt{
             System.out.println("An error occurred.");
             e.printStackTrace();
         }
+    }
+
+    @Override
+    public void update(){
+
+    }
+    
+    @Override 
+    public void delete(){
+
     }
 
     // Getter

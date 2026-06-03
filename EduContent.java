@@ -2,10 +2,17 @@
 //Author: Darren Huang Huat Yao (102511)
 //Date Created : 29/5/2026
 //Description: Class for displaying educational content in the EduContent panel
-
-import javax.swing.*;
-import java.awt.*;
-import java.io.*;
+import java.awt.BorderLayout;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.Font;
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+import javax.swing.JButton;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTextArea;
 
 public class EduContent extends JPanel implements Display {
     private JTextArea contentArea;
@@ -29,7 +36,12 @@ public class EduContent extends JPanel implements Display {
             chapterButton.addActionListener(e -> loadChapter(chapterName));
             chapterButtonPanel.add(chapterButton);
         }
-        add(chapterButtonPanel, BorderLayout.NORTH);
+
+        JScrollPane ChapterScroll = new JScrollPane(chapterButtonPanel);
+        ChapterScroll.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED);
+        ChapterScroll.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_NEVER);
+        ChapterScroll.setPreferredSize(new Dimension(0, 45));
+        add(ChapterScroll, BorderLayout.NORTH);
     }
 
     public void buildContentArea(){
@@ -46,8 +58,7 @@ public class EduContent extends JPanel implements Display {
     @Override
     public void displayContent(String content) {
         contentArea.setText(content);
-        contentArea.setCaretPosition(0); // Scroll to top
-
+        contentArea.setCaretPosition(0); 
     }
 
     @Override

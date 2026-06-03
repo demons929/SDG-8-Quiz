@@ -1,5 +1,5 @@
-admin|admin123
-john_doe|password123
-cyber_student|shieldy2024
-test_user|qwerty456
-demo_account|demo789
+admin|admin123|Asia
+john_doe|password123|Europe
+cyber_student|shieldy2024|Asia
+test_user|qwerty456|Asia
+demo_account|demo789|Asia
