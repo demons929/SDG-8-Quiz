@@ -15,7 +15,7 @@ public class User implements UserInt{
     User(String username, String password, String region){
         setUsername(username);
         setPass(password);
-        setregion(region);
+        setRegion(region);
         this.logged_in = false;
     }
 
@@ -69,7 +69,7 @@ public class User implements UserInt{
         return logged_in;
     }
 
-    public String getregion(){
+    public String getRegion(){
         return region;
     }
 
@@ -86,7 +86,7 @@ public class User implements UserInt{
         logged_in=logged;
     }
 
-    public void setregion(String reg){
+    public void setRegion(String reg){
         region=reg;
     }
 }
