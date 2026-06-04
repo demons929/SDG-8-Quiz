@@ -6,17 +6,15 @@ public class QuizGUI extends JPanel {
     private Quiz quiz;
     private int currentIndex = 0;
 
-    private JLabel questionLabel;
+    private JTextArea questionArea;   // replaced JLabel with JTextArea
     private JPanel optionsPanel;
     private JLabel feedbackLabel;
     private User currentUser;   // store the logged-in user
     private long startTime;
 
-
     public Quiz getQuiz() {
-    return quiz;
-}
-
+        return quiz;
+    }
 
     public QuizGUI(User user) {
         this.currentUser = user;
@@ -29,10 +27,13 @@ public class QuizGUI extends JPanel {
         quiz.loadQuestions("questions.txt");
         quiz.shuffleQuestions();
 
-        // Question label
-        questionLabel = new JLabel("", SwingConstants.LEFT);
-        questionLabel.setFont(new Font("Arial", Font.BOLD, 18));
-        questionLabel.setBorder(BorderFactory.createEmptyBorder(20, 10, 20, 10));
+        // Question area (multi-line, no HTML)
+        questionArea = new JTextArea();
+        questionArea.setEditable(false);
+        questionArea.setLineWrap(true);
+        questionArea.setWrapStyleWord(true);
+        questionArea.setFont(new Font("Arial", Font.BOLD, 18));
+        questionArea.setBorder(BorderFactory.createEmptyBorder(20, 10, 20, 10));
 
         // Options panel
         optionsPanel = new JPanel();
@@ -54,7 +55,7 @@ public class QuizGUI extends JPanel {
 
         // Re-add components (important after removeAll())
         removeAll();
-        add(questionLabel, BorderLayout.NORTH);
+        add(questionArea, BorderLayout.NORTH);
         add(optionsPanel, BorderLayout.CENTER);
         add(feedbackLabel, BorderLayout.SOUTH);
 
@@ -66,18 +67,16 @@ public class QuizGUI extends JPanel {
 
         if (currentIndex < quiz.getQuestionBank().size()) {
             Question q = quiz.getQuestionBank().get(currentIndex);
-            questionLabel.setText("<html><body style='text-align:left;'>"
-                    + "Question " + (currentIndex + 1) + " of " + quiz.getQuestionBank().size()
-                    + "<br>" + q.getQuestionText() + "</body></html>");
+
+            // Plain text instead of HTML
+            questionArea.setText("Question " + (currentIndex + 1) + " of "
+                    + quiz.getQuestionBank().size() + "\n" + q.getQuestionText());
 
             if (q instanceof MSQ) {
                 Set<String> userSelections = new HashSet<>();
 
                 for (String opt : q.getOptions()) {
-                    String wrappedText = "<html><body style='width:320px; text-align:left;'>"
-                            + opt + "</body></html>";
-
-                    JButton btn = new JButton(wrappedText);
+                    JButton btn = new JButton(opt);
                     btn.setFont(new Font("Arial", Font.PLAIN, 16));
                     btn.setPreferredSize(new Dimension(340, 60));
                     btn.setMaximumSize(new Dimension(340, 60));
@@ -87,11 +86,9 @@ public class QuizGUI extends JPanel {
                         if (userSelections.contains(opt)) {
                             userSelections.remove(opt);
                             btn.setBackground(null);
-                            btn.setForeground(Color.BLACK);
                         } else {
                             userSelections.add(opt);
                             btn.setBackground(new Color(173, 216, 230));
-                            btn.setForeground(Color.BLACK);
                         }
                     });
 
@@ -125,12 +122,10 @@ public class QuizGUI extends JPanel {
                     timer.start();
                 });
 
+
             } else {
                 for (String opt : q.getOptions()) {
-                    String wrappedText = "<html><body style='width:320px; text-align:left;'>"
-                            + opt + "</body></html>";
-
-                    JButton btn = new JButton(wrappedText);
+                    JButton btn = new JButton(opt);
                     btn.setFont(new Font("Arial", Font.PLAIN, 16));
                     btn.setPreferredSize(new Dimension(340, 60));
                     btn.setMaximumSize(new Dimension(340, 60));
@@ -147,6 +142,12 @@ public class QuizGUI extends JPanel {
                             btn.setForeground(Color.BLACK);
                         }
 
+                        // disable all buttons after one click
+                        for (Component comp : optionsPanel.getComponents()) {
+                            if (comp instanceof JButton) {
+                            }
+                        }
+
                         javax.swing.Timer timer = new javax.swing.Timer(1000, ev -> {
                             currentIndex++;
                             showQuestion();
@@ -154,6 +155,7 @@ public class QuizGUI extends JPanel {
                         timer.setRepeats(false);
                         timer.start();
                     });
+
 
                     optionsPanel.add(btn);
                     optionsPanel.add(Box.createRigidArea(new Dimension(0, 8)));
@@ -192,7 +194,6 @@ public class QuizGUI extends JPanel {
 
             add(resultPanel, BorderLayout.CENTER);
 
-            // Save score into user.txt
             if (currentUser != null) {
                 LeaderboardMain leaderboard = new LeaderboardMain();
                 leaderboard.setScore(score);
@@ -203,9 +204,7 @@ public class QuizGUI extends JPanel {
             quiz.stopBackgroundMusic();
 
             JButton resetBtn = new JButton("Retry Quiz");
-            resetBtn.addActionListener(e -> {
-                startQuiz(); // restart quiz immediately
-            });
+            resetBtn.addActionListener(e -> startQuiz());
 
             JPanel resetPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
             resetPanel.add(resetBtn);

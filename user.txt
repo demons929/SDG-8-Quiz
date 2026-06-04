@@ -12,3 +12,6 @@ them|they|Europe
 abc|def|South America
 a|a|Asia|100.0|Diamond|1
 w|w|Asia
+w|w|Asia
+123|123|Asia
+www|www|Asia|45.0|Silver|34
