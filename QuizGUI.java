@@ -27,7 +27,6 @@ public class QuizGUI extends JPanel {
         quiz.loadQuestions("questions.txt");
         quiz.shuffleQuestions();
 
-        // Question area (multi-line, no HTML)
         questionArea = new JTextArea();
         questionArea.setEditable(false);
         questionArea.setLineWrap(true);
@@ -78,8 +77,8 @@ public class QuizGUI extends JPanel {
                 for (String opt : q.getOptions()) {
                     JButton btn = new JButton(opt);
                     btn.setFont(new Font("Arial", Font.PLAIN, 16));
-                    btn.setPreferredSize(new Dimension(340, 60));
-                    btn.setMaximumSize(new Dimension(340, 60));
+                    btn.setPreferredSize(new Dimension(340, 90));
+                    btn.setMaximumSize(new Dimension(340, 90));
                     btn.setAlignmentX(Component.CENTER_ALIGNMENT);
 
                     btn.addActionListener(e -> {
