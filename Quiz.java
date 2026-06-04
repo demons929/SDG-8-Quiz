@@ -54,7 +54,7 @@ public class Quiz {
 
     // Check the user's answer and update the correct count 
     public boolean checkAnswer(Question question, String userAnswer) {
-        boolean isCorrect = question.checkAnswer(userAnswer); // polymorphic call
+        boolean isCorrect = question.checkAnswer(userAnswer);
         if (isCorrect) {
             correctCount++;
         }

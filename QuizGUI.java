@@ -16,6 +16,10 @@ public class QuizGUI extends JPanel {
         return quiz;
     }
 
+    public void setQuiz(Quiz quiz) {
+        this.quiz = quiz;
+    }
+
     public QuizGUI(User user) {
         this.currentUser = user;
 
@@ -61,6 +65,8 @@ public class QuizGUI extends JPanel {
         showQuestion();
     }
 
+    // It is private because it is only used within this class to display each question and its options
+    //It is not called from outside, so it does not need to be public. Keeping it private helps to encapsulate the functionality and prevent unintended usage from other classes.
     private void showQuestion() {
         optionsPanel.removeAll();
 
