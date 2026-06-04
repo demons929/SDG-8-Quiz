@@ -26,7 +26,11 @@ public class Quiz {
                     question = new TrueFalse(questionText, correctAnswer);
                 } else if (type.equalsIgnoreCase("MSQ")) {
                     String[] correctAnswers = correctAnswer.split(",");
-                    question = new MSQ(questionText, options, correctAnswers);
+                    Set<String> correctAnswersSet = new HashSet<>();
+                    for (String ans : correctAnswers) {
+                        correctAnswersSet.add(ans.trim());
+                    }
+                    question = new MSQ(questionText, options, correctAnswersSet);
                 }
 
                 if (question != null) {
@@ -48,16 +52,21 @@ public class Quiz {
         return questionBank;
     }
 
-    // Get the user's answer
-    public String getUserAnswer(){
-        Scanner scanner = new Scanner(System.in);
-        System.out.print("Your answer: ");
-        return scanner.nextLine();
-    }
-
-    //Check the user's answer and update the correct count 
+    // Check the user's answer and update the correct count 
     public boolean checkAnswer(Question question, String userAnswer) {
         boolean isCorrect = question.checkAnswer(userAnswer); // polymorphic call
+        if (isCorrect) {
+            correctCount++;
+        }
+        return isCorrect;
+    }
+
+    public boolean checkAnswer(Question question, Set<String> userSelections) {
+        if (!(question instanceof MSQ)) {
+            return false;
+        }
+
+        boolean isCorrect = ((MSQ) question).checkAnswer(userSelections);
         if (isCorrect) {
             correctCount++;
         }
@@ -69,40 +78,21 @@ public class Quiz {
         return ((double) correctCount / questionBank.size()) * 100;
     }
 
-    //Display motivational message based on the user's performance
-    public void displayFeedbackMessage(double score){
+    //Return motivational message instead of printing
+    public String displayFeedbackMessage(double score) {
         if (score >= 80) {
-            System.out.println("Outstanding!");
+            return "Outstanding!";
         } else if (score >= 60) {
-            System.out.println("That's good!");
+            return "That's good!";
         } else if (score >= 40) {
-            System.out.println("Good try!");
+            return "Good try!";
         } else if (score >= 20) {
-            System.out.println("You can do better!");
+            return "You can do better!";
         } else {
-            System.out.println("Don't give up!");
+            return "Don't give up!";
         }
     }
-
-    public void startQuiz(){
-        int qNum = 1;
-        for (Question question : questionBank) {
-            System.out.println("Question " + qNum + ": ");
-            question.displayQuestion();
-           
-            String userAnswer = getUserAnswer();
-            boolean correct = checkAnswer(question, userAnswer);
-
-            System.out.println(correct ? "Correct!" : "Incorrect!");
-            System.out.println(); // Add a line break after each question for better readability
-            qNum++;
-        }
-
-        double score = calculateScore();
-        System.out.println("Your score: " + score + "%");
-        displayFeedbackMessage(score);
-    }
-
+    
     // Background music methods
     public void playBackgroundMusic (String filepath){
         try {
@@ -119,6 +109,25 @@ public class Quiz {
         if (clip != null && clip.isRunning()) {
             clip.stop();
             clip.close();
+        }
+    }
+
+   public void appendScore(User user, double score) {
+        try {
+            File file = new File("user.txt");
+            try (FileWriter myWriter = new FileWriter(file, true)) {
+                if (file.length() > 0) {
+                    myWriter.write(System.lineSeparator());
+                }
+                myWriter.write(user.getUsername() + "|" 
+                             + user.getPass() + "|" 
+                             + user.getregion() + "|" 
+                             + score);
+                System.out.println("Score appended to user.txt");
+            }
+        } catch (IOException e) {
+            System.out.println("An error occurred while saving score.");
+            e.printStackTrace();
         }
     }
 }
