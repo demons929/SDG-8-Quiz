@@ -8,6 +8,5 @@ public interface Leaderboard {
     void setTimeSpent(int time_spent);
     void saveProgress(String username);
     void displayLeaderboardGUI();
-    void updateLeaderboard();
-
+    String assignBadge();
 }
