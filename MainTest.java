@@ -208,8 +208,10 @@ public class MainTest extends JFrame {
         });
 
         quizButton.addActionListener(e -> {
+            String username = menuUsernameLabel.getText();
+            currentUser = UserInt.read(username);
+            quizPanel = new QuizGUI(currentUser);
             if (quizPanel != null) {
-                quizPanel = new QuizGUI(currentUser);
                 contentPanel.add(quizPanel);
                 quizPanel.startQuiz();   // start music + reset quiz
             } else {
