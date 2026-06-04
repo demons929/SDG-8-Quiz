@@ -1,14 +1,5 @@
-admin|admin123|Asia|100.0|Diamond|1
+admin|admin123|Asia
 john_doe|password123|Europe
 cyber_student|shieldy2024|Asia
 test_user|qwerty456|Asia
 demo_account|demo789|Asia
-h|hu|North America
-q|qwer|Australia
-w|qwer|Australia
-baby|babe|Asia
-we|they|Europe
-them|they|Europe
-abc|def|South America
-a|a|Asia|100.0|Diamond|1
-w|w|Asia
