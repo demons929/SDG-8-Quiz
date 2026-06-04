@@ -1,4 +1,4 @@
-admin|admin123|Asia
+admin|admin123|Asia|65.0|Gold|72
 john_doe|password123|Europe
 cyber_student|shieldy2024|Asia
 test_user|qwerty456|Asia

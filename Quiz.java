@@ -111,23 +111,4 @@ public class Quiz {
             clip.close();
         }
     }
-
-   public void appendScore(User user, double score) {
-        try {
-            File file = new File("user.txt");
-            try (FileWriter myWriter = new FileWriter(file, true)) {
-                if (file.length() > 0) {
-                    myWriter.write(System.lineSeparator());
-                }
-                myWriter.write(user.getUsername() + "|" 
-                             + user.getPass() + "|" 
-                             + user.getregion() + "|" 
-                             + score);
-                System.out.println("Score appended to user.txt");
-            }
-        } catch (IOException e) {
-            System.out.println("An error occurred while saving score.");
-            e.printStackTrace();
-        }
-    }
 }
