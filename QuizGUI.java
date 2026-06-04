@@ -112,12 +112,10 @@ public class QuizGUI extends JPanel {
 
                     if (correct) {
                         submitBtn.setBackground(Color.GREEN);
-                        submitBtn.setForeground(Color.BLACK);
                     } else {
                         submitBtn.setBackground(Color.RED);
-                        submitBtn.setForeground(Color.BLACK);
                     }
-                    submitBtn.setEnabled(false);
+                    submitBtn.setForeground(Color.BLACK);
 
                     javax.swing.Timer timer = new javax.swing.Timer(1000, ev -> {
                         currentIndex++;
@@ -143,16 +141,10 @@ public class QuizGUI extends JPanel {
 
                         if (correct) {
                             btn.setBackground(Color.GREEN);
-                            btn.setForeground(Color.WHITE);
+                            btn.setForeground(Color.BLACK);
                         } else {
                             btn.setBackground(Color.RED);
-                            btn.setForeground(Color.WHITE);
-                        }
-
-                        for (Component comp : optionsPanel.getComponents()) {
-                            if (comp instanceof JButton) {
-                                comp.setEnabled(false);
-                            }
+                            btn.setForeground(Color.BLACK);
                         }
 
                         javax.swing.Timer timer = new javax.swing.Timer(1000, ev -> {
