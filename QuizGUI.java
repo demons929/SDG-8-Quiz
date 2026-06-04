@@ -10,6 +10,7 @@ public class QuizGUI extends JPanel {
     private JPanel optionsPanel;
     private JLabel feedbackLabel;
     private User currentUser;   // store the logged-in user
+    private long startTime;
 
     public QuizGUI(User user) {
         this.currentUser = user;
@@ -45,6 +46,7 @@ public class QuizGUI extends JPanel {
     public void startQuiz() {
         quiz.playBackgroundMusic("kahoot.wav");
         currentIndex = 0;
+        startTime = System.currentTimeMillis();
         showQuestion();
     }
 
@@ -164,6 +166,9 @@ public class QuizGUI extends JPanel {
             double score = quiz.calculateScore();
             String message = quiz.displayFeedbackMessage(score);
 
+            long endTime = System.currentTimeMillis();
+            int timeTakenSeconds = (int) ((endTime - startTime) / 1000);
+
             removeAll();
 
             JPanel resultPanel = new JPanel();
@@ -176,7 +181,7 @@ public class QuizGUI extends JPanel {
             resultPanel.add(finishLabel);
             resultPanel.add(Box.createRigidArea(new Dimension(0, 20)));
 
-            JTextArea resultArea = new JTextArea("Your score: " + score + "%\n" + message);
+            JTextArea resultArea = new JTextArea("Your score: " + score + "%\n" + "Time taken: " + timeTakenSeconds + " seconds\n" + message);
             resultArea.setEditable(false);
             resultArea.setLineWrap(true);
             resultArea.setWrapStyleWord(true);
@@ -190,7 +195,11 @@ public class QuizGUI extends JPanel {
 
             // Save score into user.txt
             if (currentUser != null) {
-                quiz.appendScore(currentUser, score);
+                LeaderboardMain leaderboard = new LeaderboardMain();
+                leaderboard.setScore(score);
+                leaderboard.setTimeSpent(timeTakenSeconds);
+                leaderboard.saveProgress(currentUser.getUsername());
+            }
             }
 
             quiz.stopBackgroundMusic();
@@ -199,4 +208,3 @@ public class QuizGUI extends JPanel {
             repaint();
         }
     }
-}
