@@ -12,6 +12,12 @@ public class QuizGUI extends JPanel {
     private User currentUser;   // store the logged-in user
     private long startTime;
 
+
+    public Quiz getQuiz() {
+    return quiz;
+}
+
+
     public QuizGUI(User user) {
         this.currentUser = user;
 
@@ -27,32 +33,32 @@ public class QuizGUI extends JPanel {
         questionLabel = new JLabel("", SwingConstants.LEFT);
         questionLabel.setFont(new Font("Arial", Font.BOLD, 18));
         questionLabel.setBorder(BorderFactory.createEmptyBorder(20, 10, 20, 10));
-        add(questionLabel, BorderLayout.NORTH);
 
         // Options panel
         optionsPanel = new JPanel();
         optionsPanel.setLayout(new BoxLayout(optionsPanel, BoxLayout.Y_AXIS));
         optionsPanel.setBorder(BorderFactory.createEmptyBorder(30, 30, 30, 30));
-        add(optionsPanel, BorderLayout.CENTER);
 
         // Feedback label
         feedbackLabel = new JLabel("", SwingConstants.CENTER);
         feedbackLabel.setFont(new Font("Arial", Font.BOLD, 16));
         feedbackLabel.setBorder(BorderFactory.createEmptyBorder(10, 10, 20, 10));
-        add(feedbackLabel, BorderLayout.SOUTH);
     }
 
     // Called when entering the quiz panel
     public void startQuiz() {
+        quiz.resetQuiz(); // ensure clean slate
         quiz.playBackgroundMusic("kahoot.wav");
         currentIndex = 0;
         startTime = System.currentTimeMillis();
-        showQuestion();
-    }
 
-    // Called when leaving the quiz panel
-    public void stopQuiz() {
-        quiz.stopBackgroundMusic();
+        // Re-add components (important after removeAll())
+        removeAll();
+        add(questionLabel, BorderLayout.NORTH);
+        add(optionsPanel, BorderLayout.CENTER);
+        add(feedbackLabel, BorderLayout.SOUTH);
+
+        showQuestion();
     }
 
     private void showQuestion() {
@@ -106,10 +112,10 @@ public class QuizGUI extends JPanel {
 
                     if (correct) {
                         submitBtn.setBackground(Color.GREEN);
-                        submitBtn.setForeground(Color.WHITE);
+                        submitBtn.setForeground(Color.BLACK);
                     } else {
                         submitBtn.setBackground(Color.RED);
-                        submitBtn.setForeground(Color.WHITE);
+                        submitBtn.setForeground(Color.BLACK);
                     }
                     submitBtn.setEnabled(false);
 
@@ -181,14 +187,15 @@ public class QuizGUI extends JPanel {
             resultPanel.add(finishLabel);
             resultPanel.add(Box.createRigidArea(new Dimension(0, 20)));
 
-            JTextArea resultArea = new JTextArea("Your score: " + score + "%\n" + "Time taken: " + timeTakenSeconds + " seconds\n" + message);
+            JTextArea resultArea = new JTextArea("Your score: " + String.format("%.2f", score) + "%\n"
+                    + "Time taken: " + timeTakenSeconds + " seconds\n" + message);
             resultArea.setEditable(false);
             resultArea.setLineWrap(true);
             resultArea.setWrapStyleWord(true);
             resultArea.setFont(new Font("Arial", Font.BOLD, 17));
             resultArea.setBackground(getBackground());
             resultArea.setAlignmentX(Component.CENTER_ALIGNMENT);
-            resultArea.setMaximumSize(new Dimension(160, 250));
+            resultArea.setMaximumSize(new Dimension(300, 250));
             resultPanel.add(resultArea);
 
             add(resultPanel, BorderLayout.CENTER);
@@ -200,11 +207,21 @@ public class QuizGUI extends JPanel {
                 leaderboard.setTimeSpent(timeTakenSeconds);
                 leaderboard.saveProgress(currentUser.getUsername());
             }
-            }
 
             quiz.stopBackgroundMusic();
 
-            revalidate();
-            repaint();
+            JButton resetBtn = new JButton("Retry Quiz");
+            resetBtn.addActionListener(e -> {
+                startQuiz(); // restart quiz immediately
+            });
+
+            JPanel resetPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
+            resetPanel.add(resetBtn);
+            resultPanel.add(Box.createRigidArea(new Dimension(0, 20)));
+            resultPanel.add(resetPanel);
         }
+
+        revalidate();
+        repaint();
     }
+}

@@ -1,4 +1,4 @@
-admin|admin123|Asia|100.0|Diamond|22
+admin|admin123|Asia|100.0|Diamond|1
 john_doe|password123|Europe
 cyber_student|shieldy2024|Asia
 test_user|qwerty456|Asia
@@ -10,3 +10,5 @@ baby|babe|Asia
 we|they|Europe
 them|they|Europe
 abc|def|South America
+a|a|Asia|100.0|Diamond|1
+w|w|Asia

@@ -109,6 +109,22 @@ public class Quiz {
         if (clip != null && clip.isRunning()) {
             clip.stop();
             clip.close();
+        }        
+    }
+
+
+public void resetQuiz() {
+        // Reset counters
+        correctCount = 0;
+        if (questionBank != null && !questionBank.isEmpty()) {
+            Collections.shuffle(questionBank);
+        }
+
+        // Stop background music if still running
+        if (clip != null && clip.isRunning()) {
+            clip.stop();
+            clip.close();
+            clip = null;
         }
     }
 }

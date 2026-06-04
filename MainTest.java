@@ -12,6 +12,7 @@ public class MainTest extends JFrame {
     private JLabel menuUsernameLabel;
     private QuizGUI quizPanel;
     private EduContent learningPanel;
+    
 
     public MainTest() {
         setTitle("Shieldy");
@@ -216,8 +217,12 @@ public class MainTest extends JFrame {
         btnPanel.add(leaderboardButton);
         panel.add(btnPanel, BorderLayout.SOUTH);
 
+        
         // Action Listeners
         logoutBtn.addActionListener(e -> {
+            if (quizPanel != null) {
+            quizPanel.getQuiz().stopBackgroundMusic();
+            }
             if (currentUser != null) {
                 currentUser.logout();
             }
@@ -233,6 +238,9 @@ public class MainTest extends JFrame {
         });
 
         learnButton.addActionListener(e -> {
+            if (quizPanel != null) {
+            quizPanel.getQuiz().stopBackgroundMusic();
+            }
             if (currentUser != null && learningPanel != null) {
                 innerCardLayout.show(contentPanel, "LEARNING");
             } else {
@@ -250,6 +258,9 @@ public class MainTest extends JFrame {
         });
 
         leaderboardButton.addActionListener(e -> {
+            if (quizPanel != null) {
+            quizPanel.getQuiz().stopBackgroundMusic();
+            }
             // Add leaderboard navigation here
             LeaderboardMain leaderboard = new LeaderboardMain();
 
