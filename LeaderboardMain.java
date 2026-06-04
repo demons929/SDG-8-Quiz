@@ -89,13 +89,6 @@ public class LeaderboardMain implements Leaderboard {
         JPanel panel = new JPanel(new BorderLayout(10, 10));
         panel.setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
 
-        JButton backButton = new JButton("Back to Menu");
-        backButton.addActionListener(e -> {
-            if (onBackToMenu != null) {
-                onBackToMenu.run();
-            }
-        });
-
         JLabel titleLabel = new JLabel("Leaderboard", SwingConstants.CENTER);
         titleLabel.setFont(new Font("Arial", Font.BOLD, 22));
 
@@ -103,7 +96,6 @@ public class LeaderboardMain implements Leaderboard {
         totalUsersLabel.setFont(new Font("Arial", Font.PLAIN, 14));
 
         JPanel topPanel = new JPanel(new BorderLayout(10, 10));
-        topPanel.add(backButton, BorderLayout.WEST);
         topPanel.add(titleLabel, BorderLayout.CENTER);
         topPanel.add(totalUsersLabel, BorderLayout.EAST);
 
