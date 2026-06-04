@@ -244,7 +244,14 @@ public class LeaderboardMain implements Leaderboard {
                         if (data.length >= 1 && data[0].trim().equals(username)) {
                             String password = data.length > 1 ? data[1] : "";
                             String region = data.length > 2 ? data[2] : "";
-                            lines.add(username + "|" + password + "|" + region + "|" + score + "|" + badge + "|" + time_spent);
+                            double oldScore = data.length > 3 ? Double.parseDouble(data[3]) : 0.0;
+                            String oldBadge = data.length > 4 ? data[4] : "";
+                            int oldTime     = data.length > 5 ? Integer.parseInt(data[5]) : Integer.MAX_VALUE;
+                            
+                            int bestTime = Math.min(oldTime, time_spent);
+                            double bestScore = Math.max(oldScore, score);
+                            String bestBadge = (bestScore == score) ? badge : oldBadge;
+                            lines.add(username + "|" + password + "|" + region + "|" + bestScore + "|" + bestBadge + "|" + bestTime );
                             userFound = true;
                         } else {
                             lines.add(line);
