@@ -27,12 +27,10 @@ public class MainTest extends JFrame {
         loginPanel = createLoginPanel();
         registerPanel = createRegisterPanel();
         menuPanel = createMainMenuPanel();
-        EduContent learningPanel = new EduContent(); 
 
         mainPanel.add(loginPanel, "LOGIN");
         mainPanel.add(registerPanel, "REGISTER");
         mainPanel.add(menuPanel, "MENU");
-        mainPanel.add(learningPanel, "LEARNING");
 
         add(mainPanel);
         
@@ -90,9 +88,7 @@ public class MainTest extends JFrame {
                 cardLayout.show(mainPanel, "MENU");
                 menuUsernameLabel.setText("Username: " + currentUser.getUsername());
 
-                // ✅ Create quiz panel with the logged-in user
-                quizPanel = new QuizGUI(currentUser);
-                mainPanel.add(quizPanel, "QUIZ");
+                
 
             } else {
                 JOptionPane.showMessageDialog(this, "Your Username or Password is incorrect. Please try again.", "Error", JOptionPane.ERROR_MESSAGE);
@@ -177,6 +173,7 @@ public class MainTest extends JFrame {
     // Main Menu Panel
     private JPanel createMainMenuPanel() {
         JPanel panel = new JPanel(new BorderLayout());
+        JPanel contentPanel = new JPanel(new CardLayout());
         JPanel userInfoPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
         menuUsernameLabel = new JLabel("Username: Not Logged In");
         userInfoPanel.add(menuUsernameLabel);
@@ -185,16 +182,17 @@ public class MainTest extends JFrame {
         topPanel.add(userInfoPanel, BorderLayout.WEST);
         topPanel.add(logoutBtn, BorderLayout.EAST);
         panel.add(topPanel,BorderLayout.NORTH);
+        panel.add(contentPanel,BorderLayout.CENTER);
 
         JButton learnButton = new JButton("Learn");
         JButton quizButton = new JButton("Quiz");
         JButton leaderboardButton = new JButton("Leaderboard");
 
-        JPanel btnPanel = new JPanel(new GridLayout(4,1,10,10));
+        JPanel btnPanel = new JPanel();
         btnPanel.add(learnButton);
         btnPanel.add(quizButton);
         btnPanel.add(leaderboardButton);
-        panel.add(btnPanel,BorderLayout.CENTER);
+        panel.add(btnPanel,BorderLayout.SOUTH);
 
         logoutBtn.addActionListener(e -> {
             if (currentUser !=null) 
@@ -205,12 +203,14 @@ public class MainTest extends JFrame {
         });
 
         learnButton.addActionListener(e -> {
-            cardLayout.show(mainPanel, "LEARNING");
+            EduContent learningPanel = new EduContent(); 
+            contentPanel.add(learningPanel);
         });
 
         quizButton.addActionListener(e -> {
             if (quizPanel != null) {
-                cardLayout.show(mainPanel, "QUIZ");
+                quizPanel = new QuizGUI(currentUser);
+                contentPanel.add(quizPanel);
                 quizPanel.startQuiz();   // start music + reset quiz
             } else {
                 JOptionPane.showMessageDialog(this, "Please login first to access the quiz.", "Error", JOptionPane.ERROR_MESSAGE);
