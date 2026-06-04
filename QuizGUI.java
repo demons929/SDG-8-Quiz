@@ -102,7 +102,7 @@ public class QuizGUI extends JPanel {
                 optionsPanel.add(submitBtn);
 
                 submitBtn.addActionListener(e -> {
-                    boolean correct = ((MSQ) q).checkAnswer(userSelections);
+                    boolean correct = quiz.checkAnswer(q, userSelections);
 
                     if (correct) {
                         submitBtn.setBackground(Color.GREEN);
