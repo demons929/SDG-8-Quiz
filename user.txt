@@ -1,5 +1,5 @@
-admin|admin123|Asia
-john_doe|password123|Europe
-cyber_student|shieldy2024|Asia
-test_user|qwerty456|Asia
+admin|admin123|Asia|95.0|Diamond|62
+john_doe|password123|Europe|70.0|Gold|73
+cyber_student|shieldy2024|Asia|70.0|Gold|73
+test_user|qwerty456|Asia|35.0|Bronze|70
 demo_account|demo789|Asia

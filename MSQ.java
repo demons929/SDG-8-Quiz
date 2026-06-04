@@ -16,8 +16,7 @@ public class MSQ extends Question {
         return false;
     }
     
-    // Overloaded method for MSQ: takes a set of user selections instead of a single string
-    // Only this will actually needed for MSQ: a method that takes a set of user selections and compares it to the correct answers
+    // An overloaded method specific to MSQ for checking multiple selections
     public boolean checkAnswer(Set<String> userSelections) {
         return userSelections.equals(correctAnswers);
     }
