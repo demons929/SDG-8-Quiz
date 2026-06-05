@@ -17,7 +17,6 @@ public class LeaderboardMain implements Leaderboard {
     private double score;
     private String badge;
     private int time_spent;
-    private int user_count;
     private static final String USER_FILE_NAME = "user.txt";
 
     // Constructor to initialize the user progress
@@ -25,7 +24,6 @@ public class LeaderboardMain implements Leaderboard {
         score = 0;
         badge = "Empty";
         time_spent = 0;
-        user_count = 0;
     }
 
     // Helper method to get file that saved all user progress while preserving the path
@@ -45,11 +43,12 @@ public class LeaderboardMain implements Leaderboard {
             return null;
         }
 
+        String region = data[2].trim();
         String savedScore = data[3].trim();
         String savedBadge = data[4].trim();
         String savedTimeSpent = data[5].trim();
 
-        return new String[] {username, savedScore, savedBadge, savedTimeSpent};
+        return new String[] {username, savedScore, savedBadge, savedTimeSpent, region};
     }
 
     private ArrayList<String[]> loadLeaderboardRecords() throws FileNotFoundException {
@@ -66,7 +65,6 @@ public class LeaderboardMain implements Leaderboard {
         }
 
         scanner.close();
-        user_count = records.size();
         sortLeaderboardRecords(records);
         return records;
     }
@@ -88,19 +86,113 @@ public class LeaderboardMain implements Leaderboard {
         });
     }
 
+    private ArrayList<String[]> filterByRegion(ArrayList<String[]> records,String selectedRegion) {
+        if (selectedRegion.equals("All Regions")) {
+            return records;
+        }
+
+        ArrayList<String[]> filtered = new ArrayList<>();
+
+        for (String[] record : records) {
+            if (record[4].equalsIgnoreCase(selectedRegion)) {
+                filtered.add(record);
+            }
+        }
+
+        return filtered;
+    }
+
+    private void loadTable(DefaultTableModel model,String selectedRegion,JLabel totalUsersLabel) {
+        model.setRowCount(0);
+
+        try {
+            ArrayList<String[]> records = loadLeaderboardRecords();
+
+            records = filterByRegion(records, selectedRegion);
+
+            totalUsersLabel.setText("Total Users: " + records.size());
+
+            int rank = 1;
+            double previousScore = -1;
+            int previousTimeSpent = -1;
+
+            for (int i = 0; i < records.size(); i++) {
+
+                String[] data = records.get(i);
+
+                double currentScore =
+                        Double.parseDouble(data[1].trim());
+
+                int currentTimeSpent =
+                        Integer.parseInt(data[3].trim());
+
+                if (i > 0 &&
+                        (currentScore != previousScore ||
+                        currentTimeSpent != previousTimeSpent)) {
+                    rank = i + 1;
+                }
+
+                ImageIcon badgeIcon = null;
+                String badgeName = data[2].trim();
+
+                if (badgeName.equals("Diamond")) {
+                    badgeIcon = new ImageIcon("Resources/Badge/Diamond.png");
+                } else if (badgeName.equals("Gold")) {
+                    badgeIcon = new ImageIcon("Resources/Badge/Gold.png");
+                } else if (badgeName.equals("Silver")) {
+                    badgeIcon = new ImageIcon("Resources/Badge/Silver.png");
+                } else if (badgeName.equals("Bronze")) {
+                    badgeIcon = new ImageIcon("Resources/Badge/Bronze.png");
+                } else if (badgeName.equals("Iron")) {
+                    badgeIcon = new ImageIcon("Resources/Badge/Iron.png");
+                }
+
+                Object badgeData = null;
+                if (badgeIcon != null && badgeIcon.getImage() != null) {
+                    Image scaled = badgeIcon.getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH);
+                    badgeData = new ImageIcon(scaled);
+                }
+
+                model.addRow(new Object[]{
+                        rank,
+                        data[0], // username
+                        data[1], // score
+                        data[3], // time
+                        badgeData
+                });
+
+                previousScore = currentScore;
+                previousTimeSpent = currentTimeSpent;
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
     public JPanel getLeaderboardPanel(Runnable onBackToMenu) {
         JPanel panel = new JPanel(new BorderLayout(10, 10));
         panel.setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
 
         JLabel titleLabel = new JLabel("Leaderboard", SwingConstants.CENTER);
         titleLabel.setFont(new Font("Arial", Font.BOLD, 22));
+        String[] region = {"All Regions","Asia","Africa","Europe","North America","South America","Australia","Antarctica"};
+        JComboBox<String> regional = new JComboBox<>(region);
 
         JLabel totalUsersLabel = new JLabel("Total Users: 0");
         totalUsersLabel.setFont(new Font("Arial", Font.PLAIN, 14));
 
         JPanel topPanel = new JPanel(new BorderLayout(10, 10));
+
         topPanel.add(titleLabel, BorderLayout.CENTER);
-        topPanel.add(totalUsersLabel, BorderLayout.EAST);
+
+        JPanel rightPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+
+        rightPanel.add(new JLabel("Region:"));
+        rightPanel.add(regional);
+        rightPanel.add(totalUsersLabel);
+
+        topPanel.add(rightPanel, BorderLayout.EAST);
 
         panel.add(topPanel, BorderLayout.NORTH);
 
@@ -120,63 +212,18 @@ public class LeaderboardMain implements Leaderboard {
             }
         };
 
-        try {
-            ArrayList<String[]> records = loadLeaderboardRecords();
-            totalUsersLabel.setText("Total Users: " + user_count);
+        regional.addActionListener(e -> {
 
-            int rank = 1;
-            double previousScore = -1;
-            int previousTimeSpent = -1;
+            String selectedRegion =
+                    (String) regional.getSelectedItem();
 
-            for (int i = 0; i < records.size(); i++) {
-                String[] data = records.get(i);
-                double currentScore = Double.parseDouble(data[1].trim());
-                int currentTimeSpent = Integer.parseInt(data[3].trim());
+            loadTable(
+                    model,
+                    selectedRegion,
+                    totalUsersLabel);
+        });
 
-                if (i > 0 && (currentScore != previousScore || currentTimeSpent != previousTimeSpent)) {
-                    rank = i + 1;
-                }
-
-                // 1. Determine the correct badge image safely
-                ImageIcon badgeIcon = null;
-                String badgeName = data[2].trim(); // Removed trailing spaces for reliable matching
-
-                if (badgeName.equals("Diamond")) {
-                    badgeIcon = new ImageIcon("Resources/Badge/Diamond.png");
-                } else if (badgeName.equals("Gold")) {
-                    badgeIcon = new ImageIcon("Resources/Badge/Gold.png");
-                } else if (badgeName.equals("Silver")) {
-                    badgeIcon = new ImageIcon("Resources/Badge/Silver.png");
-                } else if (badgeName.equals("Bronze")) {
-                    badgeIcon = new ImageIcon("Resources/Badge/Bronze.png");
-                } else if (badgeName.equals("Iron")) {
-                    badgeIcon = new ImageIcon("Resources/Badge/Iron.png");
-                }
-
-                // 2. Scale the image safely (prevents NullPointerException)
-                Object badgeData = null;
-                if (badgeIcon != null && badgeIcon.getImage() != null) {
-                    Image scaled = badgeIcon.getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH);
-                    badgeData = new ImageIcon(scaled);
-                }
-
-                // 3. Add row with Badge at the VERY END (index 4)
-                model.addRow(new Object[] {
-                    rank,
-                    data[0].trim(),        // Username (index 1)
-                    data[1].trim(),        // Score (index 2)
-                    data[3].trim(),        // Time (sec) moved to index 3
-                    badgeData              // Badge moved to index 4
-                });
-
-                previousScore = currentScore;
-                previousTimeSpent = currentTimeSpent;
-            }
-        } catch (FileNotFoundException e) {
-            model.addRow(new Object[] {"", "No user file found yet.", "", "", ""});
-        } catch (NumberFormatException e) {
-            model.addRow(new Object[] {"", "Invalid score or time spent data in user file.", "", "", ""});
-        }
+        loadTable(model, "All Regions", totalUsersLabel);
 
         JTable leaderboardTable = new JTable(model);
         
@@ -347,4 +394,5 @@ public class LeaderboardMain implements Leaderboard {
         frame.add(getLeaderboardPanel(null));
         frame.setVisible(true);
     }
+
 }
