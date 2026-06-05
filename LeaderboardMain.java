@@ -220,6 +220,33 @@ public class LeaderboardMain implements Leaderboard {
         leaderboardTable.getColumnModel().getColumn(3).setPreferredWidth(180);
         leaderboardTable.getColumnModel().getColumn(4).setPreferredWidth(100);
 
+        leaderboardTable.getColumnModel().getColumn(4).setCellRenderer(
+    new DefaultTableCellRenderer() {
+        @Override
+        public Component getTableCellRendererComponent(
+                JTable table, Object value, boolean isSelected,
+                boolean hasFocus, int row, int column) {
+
+            JLabel label = new JLabel((Icon) value);
+            label.setHorizontalAlignment(SwingConstants.CENTER);
+
+            Object rankValue = table.getValueAt(row, 0);
+
+            if ("1".equals(rankValue.toString()))
+                label.setBackground(new Color(255,232,130));
+            else if ("2".equals(rankValue.toString()))
+                label.setBackground(new Color(220,228,236));
+            else if ("3".equals(rankValue.toString()))
+                label.setBackground(new Color(225,184,139));
+            else
+                label.setBackground(Color.WHITE);
+
+            label.setOpaque(true);
+            return label;
+        }
+    }
+);
+
         panel.add(new JScrollPane(leaderboardTable), BorderLayout.CENTER);
 
         return panel;
