@@ -2,7 +2,6 @@
 //Author: WILLIAM TAN JUN KHAI (106704)
 //Date Created : 29/5/2026
 //Description: QuizGUI class responsible displaying quiz questions and handling user interactions.
-//Tested by: 
 
 import java.awt.*;
 import java.util.*;

@@ -2,7 +2,6 @@
 //Author: WILLIAM TAN JUN KHAI (106704)
 //Date Created : 29/5/2026
 //Description: Multiple Choice Question class for the quiz.
-//Tested by:
 
 // MCQ class extends the abstract Question class.
 public class MCQ extends Question {

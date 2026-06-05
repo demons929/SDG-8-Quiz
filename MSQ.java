@@ -2,7 +2,6 @@
 //Author: WILLIAM TAN JUN KHAI (106704)
 //Date Created : 29/5/2026
 //Description: Multiple Selection Question class for the quiz.
-//Tested by:
 
 // Libraries needed for Set collection.
 import java.util.Set;

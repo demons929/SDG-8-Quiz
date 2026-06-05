@@ -1,3 +1,8 @@
+// Part: Leaderboard
+// Created by: JACKY BONG CHUN WUI (15-5-2026)
+// Description: The main function of Leaderboard
+// Tested by: Darren Huang Huat Yao (102511)
+
 // Libraries imported for file handling and data management
 import java.awt.*;
 import java.io.*;
@@ -6,9 +11,7 @@ import javax.swing.*;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 
-// Part: Leaderboard
-// Created by: JACKY BONG CHUN WUI (15-5-2026)
-// Description: The main function of Leaderboard
+
 
 public class LeaderboardMain implements Leaderboard {
     private double score;

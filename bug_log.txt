@@ -1,0 +1,34 @@
+BUG ID: BUG-01
+Module: Navigation / Leaderboard
+Issue Description: The "Back to Menu" button in the Leaderboard screen was non-functional. Clicking it did not return the user to the main menu.
+Root Cause Analysis: The Runnable onBackToMenu callback was not properly triggered or wired to the button's action listener, causing the application to remain stuck on the leaderboard screen.
+Solution Implemented: Removed the non-functional "Back to Menu" button entirely. Users now navigate back to the main menu using the existing bottom navigation buttons (Learn/Quiz/Leaderboard) in the Main class, ensuring consistent navigation.
+Status: FIXED
+
+BUG ID: BUG-02
+Module: Audio / Quiz
+Issue Description: Background music (BGM) was not playing during the quiz session.
+Root Cause Analysis: The audio file path was incorrect, or the file was missing from the project directory. The AudioSystem.getAudioInputStream() threw an UnsupportedAudioFileException or FileNotFoundException silently.
+Solution Implemented: Added proper error handling in the playBackgroundMusic() method to catch exceptions and print meaningful error messages to the console. Verified the audio file exists in the correct root directory. Made BGM optional so the quiz functions correctly even if the audio fails to load.
+Status: FIXED
+
+BUG ID: BUG-03
+Module: Leaderboard / Gamification
+Issue Description: Incorrect score sorting and arrangement in the leaderboard. Users were not ranked properly based on their performance.
+Root Cause Analysis: The sortLeaderboardRecords() method had logic errors in the comparator. It was failing to sort by score in descending order and the tie-breaking logic for users with the same score but different completion times was flawed.
+Solution Implemented: Corrected the comparator logic to sort primarily by score (descending/highest first), and secondarily by time spent (ascending/fastest first) for tie-breaking. Added .trim() to prevent NumberFormatException from whitespace.
+Status: FIXED
+
+BUG ID: BUG-04
+Module: Code Quality / Leaderboard
+Issue Description: Duplicate appendScore() function causing code redundancy and potential maintenance issues.
+Root Cause Analysis: The LeaderboardMain.java file contained two methods (appendScore() and saveProgress()) that performed identical file I/O operations, violating the DRY (Don't Repeat Yourself) principle.
+Solution Implemented: Deleted the duplicate appendScore() method entirely. Consolidated all score-saving logic into the saveProgress() method to maintain clean, efficient, and maintainable code.
+Status: FIXED
+
+BUG ID: BUG-05
+Module: Leaderboard / UI
+Issue Description: Leaderboard table displaying incorrect data, empty rows, or crashing when loading user.txt.
+Root Cause Analysis: The createLeaderboardRecord() method was not properly validating the array length when parsing the user.txt file. If a line had fewer than 6 fields, it caused an ArrayIndexOutOfBoundsException, resulting in empty rows or a crashed table.
+Solution Implemented: Added strict length validation checks (data.length < 6) before accessing array indices. Implemented null checks to skip invalid or incomplete records gracefully, ensuring the table only displays fully populated user data.
+Status: FIXED
