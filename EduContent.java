@@ -13,6 +13,7 @@ public class EduContent extends JPanel implements Display {
     private static final int chapters_max = 10;
     private static final String file_path = "EducationalContent/";
 
+    //Constructor
     public EduContent(){
         setLayout(new BorderLayout());
         buildMissionButtons();
@@ -20,7 +21,7 @@ public class EduContent extends JPanel implements Display {
         initializeMissions();
     }
 
-    //Done
+    //Methods to build the mission buttons
     public void buildMissionButtons(){
         missionButtonPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
 
@@ -38,13 +39,14 @@ public class EduContent extends JPanel implements Display {
         add(missionPanelScroll, BorderLayout.NORTH);
     }
 
-    //Done
+    //Methods to build the educational content area
     public void buildEduContentArea(){
         eduContentCardLayout = new CardLayout();
         eduContentPanel = new JPanel(eduContentCardLayout);
         add(eduContentPanel, BorderLayout.CENTER);
     }
-
+    
+    //Method to initialize the missions by reading the content from the text files and displaying them in the EduContent panel
     public void initializeMissions(){
         for (int i = 1; i <= chapters_max; i++) {
             String chapterName = "Chapters/Mission" + i + ".txt";
@@ -57,6 +59,7 @@ public class EduContent extends JPanel implements Display {
         eduContentCardLayout.show(eduContentPanel, "Mission1.txt"); 
     }
 
+    //Method to create a rendered panel for each chapter by reading the content from their text files
     public JPanel createRenderedPanel(String chapterName) { 
         JPanel Panel = new JPanel(new BorderLayout());
 
