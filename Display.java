@@ -6,7 +6,7 @@
 interface Display {
     void displayContent(String content);
 
-    void loadChapter(String chapterName);
+    void showMission(String chapterName);
 
     void clearDisplay();
 }

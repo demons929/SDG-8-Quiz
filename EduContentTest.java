@@ -10,7 +10,7 @@ public class EduContentTest {
 
         frame.add(eduContent);
 
-        frame.setSize(500, 600);
+        frame.setSize(440, 856);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setLocationRelativeTo(null);
         frame.setVisible(true);
