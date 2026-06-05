@@ -128,7 +128,7 @@ public class LeaderboardMain implements Leaderboard {
                 if (i > 0 && (currentScore != previousScore || currentTimeSpent != previousTimeSpent)) {
                     rank = i + 1;
                 }
-
+                
                 model.addRow(new Object[] {
                     rank,
                     data[0].trim(),

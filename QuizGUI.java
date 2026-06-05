@@ -55,7 +55,7 @@ public class QuizGUI extends JPanel {
     // Start the quiz by displaying the first question and options.
     public void startQuiz() {
         quiz.resetQuiz();
-        quiz.playBackgroundMusic("kahoot.wav");
+        quiz.playBackgroundMusic("Resources/kahoot.wav");
         currentIndex = 0;
         startTime = System.currentTimeMillis();
 

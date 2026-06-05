@@ -3,7 +3,7 @@
 // Date Created : 29/5/2026
 // Description: Interface for displaying educational content in the EduContent class
 
-interface Display {
+interface EduContentInt {
     void displayContent(String content);
 
     void showMission(String chapterName);

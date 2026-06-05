@@ -8,7 +8,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.io.*;
 
-public class EduContent extends JPanel implements Display {
+public class EduContent extends JPanel implements EduContentInt {
     private JPanel eduContentPanel;
     private CardLayout eduContentCardLayout;
     private JPanel missionButtonPanel;

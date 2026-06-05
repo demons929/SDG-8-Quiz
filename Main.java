@@ -22,7 +22,7 @@ public class Main extends JFrame {
     public Main() {
         setTitle("Shieldy");
         setSize(440, 856);
-        ImageIcon icon = new ImageIcon("app_logo.png");
+        ImageIcon icon = new ImageIcon("Resources/app_logo.png");
         setIconImage(icon.getImage());
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
