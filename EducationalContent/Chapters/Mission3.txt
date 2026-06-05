@@ -1,0 +1,17 @@
+HEADER1=Mission 3: 
+HEADER1=Threat Actors and Internal Threats
+AUDIO=AudioTest.wav
+IMAGE=Mission3.png
+
+HEADER2=Threat Actor
+TEXT=Person or group that poses a security risk.
+HEADER2=Type of Internal Threats
+TEXT=Employee, vendor, or trusted partner who creates risk.
+HEADER2=Type of Internal Threats:
+HEADER3=Accidental
+TEXT=Unintentional actions (e.g., clicking a malicious email).
+HEADER3=Intentional
+TEXT=Deliberate harmful actions (e.g., unauthorized data access).
+
+HEADER2=Keywords
+TEXT=Threat Actor • Internal Threat • Accidental Threat • Intentional Threat

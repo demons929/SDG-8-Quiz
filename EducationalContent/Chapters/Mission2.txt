@@ -1,0 +1,19 @@
+HEADER1=Mission 2: 
+HEADER1=Compliance and Security Fundamentals
+AUDIO=AudioTest.wav
+IMAGE=Mission2.png
+
+HEADER2=Compliance
+TEXT=Following standards and regulations to avoid fines and breaches.
+HEADER2=Security Frameworks
+TEXT=Guidelines for reducing risks.
+HEADER2=Security Frameworks
+TEXT=Safeguards that reduce security risks.
+HEADER2=Security Posture
+TEXT=Ability to protect assets and respond to threats.
+
+HEADER3=Remember
+TEXT=Strong security posture = Lower Risk
+
+HEADER2=Keywords
+TEXT=Compliance • Security Framework • Security Control • Security Posture
