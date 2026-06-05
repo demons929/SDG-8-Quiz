@@ -1,6 +1,6 @@
 //QuizGUI.java class
 //Author: WILLIAM TAN JUN KHAI (106704)
-//Date Created : 29/5/2026
+//Date Created : 27/5/2026
 //Description: QuizGUI class responsible displaying quiz questions and handling user interactions.
 
 import java.awt.*;
