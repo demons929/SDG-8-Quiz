@@ -188,7 +188,6 @@ public class LeaderboardMain implements Leaderboard {
 
         JPanel rightPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
 
-        rightPanel.add(new JLabel("Region:"));
         rightPanel.add(regional);
         rightPanel.add(totalUsersLabel);
 
