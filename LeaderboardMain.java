@@ -221,7 +221,8 @@ public class LeaderboardMain implements Leaderboard {
         leaderboardTable.getColumnModel().getColumn(4).setPreferredWidth(100);
 
         leaderboardTable.getColumnModel().getColumn(4).setCellRenderer(
-    new DefaultTableCellRenderer() {
+            
+        new DefaultTableCellRenderer() {
         @Override
         public Component getTableCellRendererComponent(
                 JTable table, Object value, boolean isSelected,
