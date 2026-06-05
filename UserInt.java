@@ -6,6 +6,7 @@ public interface UserInt {
     void logout();
     void create();
 
+    // To read the user info
     static User read(String user){
         try (BufferedReader br = new BufferedReader(new FileReader("user.txt"))){
             String line;
