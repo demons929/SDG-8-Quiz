@@ -1,13 +1,19 @@
+//Quiz.java class
+//Author: WILLIAM TAN JUN KHAI (106704)
+//Date Created : 31/5/2026
+//Description:  Quiz class responsible for managing quiz logic.
+//Tested by:
+
 import java.io.*;
 import java.util.*;
 import javax.sound.sampled.*;
 
 public class Quiz {
-    private List<Question> questionBank = new ArrayList<>();
-    private int correctCount = 0;
+    private List<Question> questionBank = new ArrayList<>(); // List to store all questions loaded from file
+    private int correctCount = 0; // Counter for correct answers
     private Clip clip; // For Background music
 
-    // Load questions from file
+    // Load questions from file.
     public void loadQuestions(String filename) {
         try (BufferedReader br = new BufferedReader(new FileReader(filename))) {
             String line;
@@ -42,18 +48,18 @@ public class Quiz {
         }
     }
 
-    // Shuffle questions
+    // Shuffle questions.
     public void shuffleQuestions() {
         Collections.shuffle(questionBank);
     }   
 
-    // Get the question bank
+    // Get the question bank.
     public List<Question> getQuestionBank() {
         return questionBank;
     }
 
-    // Check the user's answer and update the correct count 
-    public boolean checkAnswer(Question question, String userAnswer) {
+    // Process the user's answer and update the correct count.
+    public boolean processAnswer(Question question, String userAnswer) {
         boolean isCorrect = question.checkAnswer(userAnswer);
         if (isCorrect) {
             correctCount++;
@@ -61,7 +67,8 @@ public class Quiz {
         return isCorrect;
     }
 
-    public boolean checkAnswer(Question question, Set<String> userSelections) {
+    // Overloaded method for MSQ answers to handle multiple selections.
+    public boolean processAnswer(Question question, Set<String> userSelections) {
         if (!(question instanceof MSQ)) {
             return false;
         }
@@ -73,12 +80,12 @@ public class Quiz {
         return isCorrect;
     }
     
-    // Calculate the user's score in percentage
+    // Calculate the user's score in percentage.
     public double calculateScore(){
         return ((double) correctCount / questionBank.size()) * 100;
     }
 
-    //Return motivational message instead of printing
+    //Return motivational message instead of printing.
     public String displayFeedbackMessage(double score) {
         if (score >= 80) {
             return "Outstanding!";
@@ -93,7 +100,7 @@ public class Quiz {
         }
     }
     
-    // Background music methods
+    // Background music methods.
     public void playBackgroundMusic (String filepath){
         try {
             AudioInputStream audioStream = AudioSystem.getAudioInputStream(new File(filepath));
@@ -112,19 +119,18 @@ public class Quiz {
         }        
     }
 
-
-public void resetQuiz() {
-        // Reset counters
-        correctCount = 0;
-        if (questionBank != null && !questionBank.isEmpty()) {
-            Collections.shuffle(questionBank);
-        }
-
-        // Stop background music if still running
-        if (clip != null && clip.isRunning()) {
-            clip.stop();
-            clip.close();
-            clip = null;
+    // Reset quiz state for replay
+    public void resetQuiz() {
+            // Reset counters
+            correctCount = 0;
+            if (questionBank != null && !questionBank.isEmpty()) {
+                Collections.shuffle(questionBank);
+            }
+            // Stop background music if still running
+            if (clip != null && clip.isRunning()) {
+                clip.stop();
+                clip.close();
+                clip = null;
+            }
         }
     }
-}

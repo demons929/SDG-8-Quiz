@@ -1,3 +1,9 @@
+//QuizGUI.java class
+//Author: WILLIAM TAN JUN KHAI (106704)
+//Date Created : 29/5/2026
+//Description: QuizGUI class responsible displaying quiz questions and handling user interactions.
+//Tested by: 
+
 import java.awt.*;
 import java.util.*;
 import javax.swing.*;
@@ -6,27 +12,25 @@ public class QuizGUI extends JPanel {
     private Quiz quiz;
     private int currentIndex = 0;
 
-    private JTextArea questionArea;   // replaced JLabel with JTextArea
-    private JPanel optionsPanel;
-    private JLabel feedbackLabel;
-    private User currentUser;   // store the logged-in user
-    private long startTime;
+    private JTextArea questionArea;   // replaced JLabel with JTextArea.
+    private JPanel optionsPanel;      // panel to hold option buttons.
+    private JLabel feedbackLabel;     // label to show feedback after answering.
+    private User currentUser;         // store the logged-in user.
+    private long startTime;           // to track quiz start time.
 
+    // Getter for quiz, useful for testing and potential future features.
     public Quiz getQuiz() {
         return quiz;
     }
 
-    public void setQuiz(Quiz quiz) {
-        this.quiz = quiz;
-    }
-
+    // Constructor.
     public QuizGUI(User user) {
         this.currentUser = user;
 
         setLayout(new BorderLayout());
-        setPreferredSize(new Dimension(440, 856)); // smartphone-style size
+        setPreferredSize(new Dimension(440, 856)); 
 
-        // Initialize quiz logic
+        // Initialize quiz logic.
         quiz = new Quiz();
         quiz.loadQuestions("questions.txt");
         quiz.shuffleQuestions();
@@ -49,9 +53,9 @@ public class QuizGUI extends JPanel {
         feedbackLabel.setBorder(BorderFactory.createEmptyBorder(10, 10, 20, 10));
     }
 
-    // Called when entering the quiz panel
+    // Start the quiz by displaying the first question and options.
     public void startQuiz() {
-        quiz.resetQuiz(); // ensure clean slate
+        quiz.resetQuiz();
         quiz.playBackgroundMusic("kahoot.wav");
         currentIndex = 0;
         startTime = System.currentTimeMillis();
@@ -66,7 +70,7 @@ public class QuizGUI extends JPanel {
     }
 
     // It is private because it is only used within this class to display each question and its options
-    //It is not called from outside, so it does not need to be public. Keeping it private helps to encapsulate the functionality and prevent unintended usage from other classes.
+    // It is not called from outside, so it does not need to be public. Keeping it private helps to encapsulate the functionality and prevent unintended usage from other classes.
     private void showQuestion() {
         optionsPanel.removeAll();
 
@@ -110,7 +114,7 @@ public class QuizGUI extends JPanel {
                 optionsPanel.add(submitBtn);
 
                 submitBtn.addActionListener(e -> {
-                    boolean correct = quiz.checkAnswer(q, userSelections);
+                    boolean correct = quiz.processAnswer(q, userSelections);
 
                     if (correct) {
                         submitBtn.setBackground(Color.GREEN);
@@ -137,7 +141,7 @@ public class QuizGUI extends JPanel {
                     btn.setAlignmentX(Component.CENTER_ALIGNMENT);
 
                     btn.addActionListener(e -> {
-                        boolean correct = quiz.checkAnswer(q, opt);
+                        boolean correct = quiz.processAnswer(q, opt);
 
                         if (correct) {
                             btn.setBackground(Color.GREEN);
@@ -174,7 +178,7 @@ public class QuizGUI extends JPanel {
             long endTime = System.currentTimeMillis();
             int timeTakenSeconds = (int) ((endTime - startTime) / 1000);
 
-            removeAll();
+            removeAll(); 
 
             JPanel resultPanel = new JPanel();
             resultPanel.setLayout(new BoxLayout(resultPanel, BoxLayout.Y_AXIS));
