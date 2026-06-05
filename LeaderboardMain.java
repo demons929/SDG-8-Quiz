@@ -156,7 +156,7 @@ public class LeaderboardMain implements Leaderboard {
                 // 2. Scale the image safely (prevents NullPointerException)
                 Object badgeData = null;
                 if (badgeIcon != null && badgeIcon.getImage() != null) {
-                    Image scaled = badgeIcon.getImage().getScaledInstance(40, 40, Image.SCALE_SMOOTH);
+                    Image scaled = badgeIcon.getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH);
                     badgeData = new ImageIcon(scaled);
                 }
 
