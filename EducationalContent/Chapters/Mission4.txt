@@ -1,0 +1,14 @@
+HEADER1=Mission 4: 
+HEADER1=Network Security and Cloud Security
+AUDIO=Mission4.wav
+IMAGE=Mission4.png
+
+HEADER2=Network Security
+TEXT=Protecting networks, systems, devices, and data from unauthorized access.
+HEADER2=Cloud Security
+TEXT=Protecting cloud-based data, applications, and infrastructure.
+HEADER2=Cloud
+TEXT=Collection of remote servers stored in data centers and accessed through the internet.
+
+HEADER2=Keywords
+TEXT=Network Security • Cloud Security • Data Center • Authorized Access

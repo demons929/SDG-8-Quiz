@@ -1,3 +1,8 @@
+// Part: Main
+// Created by: Chan Huan Yee (103615)
+// Description: The main control of the whole apps
+// Tested by: All members (102511, 103615, 106704, 104462)
+
 import java.awt.*;
 import javax.swing.*;
 
@@ -17,7 +22,7 @@ public class Main extends JFrame {
     public Main() {
         setTitle("Shieldy");
         setSize(440, 856);
-        ImageIcon icon = new ImageIcon("app_logo.png");
+        ImageIcon icon = new ImageIcon("Resources/app_logo.png");
         setIconImage(icon.getImage());
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);

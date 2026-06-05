@@ -1,0 +1,17 @@
+HEADER1=Mission 1: 
+HEADER1=Introduction to Cybersecurity
+AUDIO=Mission1.wav
+IMAGE=Mission1.png
+
+HEADER2=Cybersecurity
+TEXT=Protecting networks, devices, people, and data from unauthorized access or criminal exploitation.
+TEXT=Ensures the CIA Triad:
+TEXT= - Confidentiality
+TEXT= - Integrity
+TEXT= - Availability
+
+HEADER2=Security Analyst Responsibilities
+TEXT=Security Analyst monitor network breaches, protect information and systems, research security and threats and trends, and prevent security incidents.
+
+HEADER2=Keywords
+TEXT=Cybersecurity • CIA Triad • Confidentiality • Integrity • Availability • Security Analyst • Monitor Systems • Protect Information • Prevent Incidents

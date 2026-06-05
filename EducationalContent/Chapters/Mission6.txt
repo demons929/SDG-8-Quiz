@@ -1,0 +1,18 @@
+HEADER1=Mission 6: 
+HEADER1=Technical Skills for Security Analysts
+AUDIO=Mission6.wav
+IMAGE=Mission6.png
+
+HEADER2=Programming Languages
+TEXT=Automate security tasks and analyse data.
+HEADER2=SIEM
+TEXT=Security Information and Event Management (SIEM) tools collect and analyze log data to identify threats.
+HEADER2=IDS
+TEXT=Intrusion Detection Systems (IDS) monitor systems and alert possible intrusions.
+HEADER2=Threat Landscape Knowledge
+TEXT=Understanding current attack trends and threat actors.
+HEADER2=Incident Response
+TEXT=Following procedures to investigate and resolve incidents.
+
+HEADER2=Keywords
+TEXT=SIEM • IDS • Incident Response • Threat Landscape

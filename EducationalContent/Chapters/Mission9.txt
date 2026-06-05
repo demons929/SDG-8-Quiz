@@ -1,0 +1,20 @@
+HEADER1=Mission 9: 
+HEADER1=Social Engineering Attacks
+AUDIO=Mission9.wav
+IMAGE=Mission9.png
+
+HEADER2=Social Engineering
+TEXT=Manipulating people through human error to gain information, access, or valuables.
+
+HEADER2=Types of Social Engineering Attacks
+HEADER3=Social Media Phishing
+TEXT=ses information from social media.
+HEADER3=Watering Hole Attacks
+TEXT=Compromises websites frequently visited by targets.
+HEADER3=USE Baiting
+TEXT=Malicous USB left for victimes to use.
+HEADER3=Physical Social Engineering
+TEXT=Impersonating employees, customers, or vendors.
+
+HEADER2=Keywords
+TEXT=Social Engineering • Human Error • USB Baiting • Watering Hole Attack

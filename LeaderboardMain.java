@@ -1,3 +1,8 @@
+// Part: LeaderboardMain
+// Created by: JACKY BONG CHUN WUI (15-5-2026)
+// Description: The main function of Leaderboard
+// Tested by: Darren Huang Huat Yao (102511)
+
 // Libraries imported for file handling and data management
 import java.awt.*;
 import java.io.*;
@@ -6,9 +11,7 @@ import javax.swing.*;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 
-// Part: Leaderboard
-// Created by: JACKY BONG CHUN WUI (15-5-2026)
-// Description: The main function of Leaderboard
+
 
 public class LeaderboardMain implements Leaderboard {
     private double score;
@@ -101,11 +104,19 @@ public class LeaderboardMain implements Leaderboard {
 
         panel.add(topPanel, BorderLayout.NORTH);
 
-        String[] columns = {"Rank", "Username", "Score", "Badge", "Time (sec)"};
+        String[] columns = { "Rank", "Username", "Score", "Time (sec)", "Badge" };
         DefaultTableModel model = new DefaultTableModel(columns, 0) {
             @Override
             public boolean isCellEditable(int row, int column) {
                 return false;
+            }
+
+            @Override
+            public Class<?> getColumnClass(int columnIndex) {
+                if (columnIndex == 4) {
+                    return javax.swing.Icon.class; // Tells JTable to draw this column as an image!
+                }
+                return String.class; // Default for all other columns
             }
         };
 
@@ -126,12 +137,36 @@ public class LeaderboardMain implements Leaderboard {
                     rank = i + 1;
                 }
 
+                // 1. Determine the correct badge image safely
+                ImageIcon badgeIcon = null;
+                String badgeName = data[2].trim(); // Removed trailing spaces for reliable matching
+
+                if (badgeName.equals("Diamond")) {
+                    badgeIcon = new ImageIcon("Resources/Badge/Diamond.png");
+                } else if (badgeName.equals("Gold")) {
+                    badgeIcon = new ImageIcon("Resources/Badge/Gold.png");
+                } else if (badgeName.equals("Silver")) {
+                    badgeIcon = new ImageIcon("Resources/Badge/Silver.png");
+                } else if (badgeName.equals("Bronze")) {
+                    badgeIcon = new ImageIcon("Resources/Badge/Bronze.png");
+                } else if (badgeName.equals("Iron")) {
+                    badgeIcon = new ImageIcon("Resources/Badge/Iron.png");
+                }
+
+                // 2. Scale the image safely (prevents NullPointerException)
+                Object badgeData = null;
+                if (badgeIcon != null && badgeIcon.getImage() != null) {
+                    Image scaled = badgeIcon.getImage().getScaledInstance(40, 40, Image.SCALE_SMOOTH);
+                    badgeData = new ImageIcon(scaled);
+                }
+
+                // 3. Add row with Badge at the VERY END (index 4)
                 model.addRow(new Object[] {
                     rank,
-                    data[0].trim(),
-                    data[1].trim(),
-                    data[2].trim(),
-                    data[3].trim()
+                    data[0].trim(),        // Username (index 1)
+                    data[1].trim(),        // Score (index 2)
+                    data[3].trim(),        // Time (sec) moved to index 3
+                    badgeData              // Badge moved to index 4
                 });
 
                 previousScore = currentScore;
@@ -144,6 +179,7 @@ public class LeaderboardMain implements Leaderboard {
         }
 
         JTable leaderboardTable = new JTable(model);
+        
 
         DefaultTableCellRenderer rankRenderer = new DefaultTableCellRenderer() {
             @Override
@@ -173,7 +209,7 @@ public class LeaderboardMain implements Leaderboard {
         };
 
         leaderboardTable.setFont(new Font("Arial", Font.PLAIN, 14));
-        leaderboardTable.setRowHeight(28);
+        leaderboardTable.setRowHeight(50);
         leaderboardTable.setAutoResizeMode(JTable.AUTO_RESIZE_ALL_COLUMNS);
         leaderboardTable.setDefaultRenderer(Object.class, rankRenderer);
         leaderboardTable.getTableHeader().setFont(new Font("Arial", Font.BOLD, 14));
@@ -181,8 +217,36 @@ public class LeaderboardMain implements Leaderboard {
         leaderboardTable.getColumnModel().getColumn(0).setPreferredWidth(70);
         leaderboardTable.getColumnModel().getColumn(1).setPreferredWidth(140);
         leaderboardTable.getColumnModel().getColumn(2).setPreferredWidth(80);
-        leaderboardTable.getColumnModel().getColumn(3).setPreferredWidth(100);
-        leaderboardTable.getColumnModel().getColumn(4).setPreferredWidth(180);
+        leaderboardTable.getColumnModel().getColumn(3).setPreferredWidth(180);
+        leaderboardTable.getColumnModel().getColumn(4).setPreferredWidth(100);
+
+        leaderboardTable.getColumnModel().getColumn(4).setCellRenderer(
+            
+        new DefaultTableCellRenderer() {
+        @Override
+        public Component getTableCellRendererComponent(
+                JTable table, Object value, boolean isSelected,
+                boolean hasFocus, int row, int column) {
+
+            JLabel label = new JLabel((Icon) value);
+            label.setHorizontalAlignment(SwingConstants.CENTER);
+
+            Object rankValue = table.getValueAt(row, 0);
+
+            if ("1".equals(rankValue.toString()))
+                label.setBackground(new Color(255,232,130));
+            else if ("2".equals(rankValue.toString()))
+                label.setBackground(new Color(220,228,236));
+            else if ("3".equals(rankValue.toString()))
+                label.setBackground(new Color(225,184,139));
+            else
+                label.setBackground(Color.WHITE);
+
+            label.setOpaque(true);
+            return label;
+        }
+    }
+);
 
         panel.add(new JScrollPane(leaderboardTable), BorderLayout.CENTER);
 

@@ -1,3 +1,7 @@
+//UserInt.java class
+//Author: CHAN HUAN YEE (103615)
+//Date Created : 29/5/2026
+//Description: Interface for user management
 
 import java.io.*;
 
@@ -7,6 +11,7 @@ public interface UserInt {
     void logout();
     void create();
 
+    // To read the user info
     static User read(String user){
         try (BufferedReader br = new BufferedReader(new FileReader("user.txt"))){
             String line;

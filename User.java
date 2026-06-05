@@ -2,7 +2,8 @@
 //Author: CHAN HUAN YEE (103615)
 //Date Created : 29/5/2026
 //Description: Class to manage user register matters
-//Tester: Jacky Bong Chun Wui (104462)
+//Tester: Jacky Bong Chun Wui (104462), Darren Huang Huat Yao (102511), William Tan Jun Khai (106704)
+
 
 import java.io.*;
 

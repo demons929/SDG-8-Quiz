@@ -1,0 +1,20 @@
+HEADER1=Mission 8: 
+HEADER1=Malware Attacks
+AUDIO=Mission8.wav
+IMAGE=Mission8.png
+
+HEADER2=Malware
+TEXT=Software designed to harm devices or networks.
+
+HEADER2=Types of Malware
+HEADER3=Virus
+TEXT=Malicous code, Requires user actions, damages data and software.
+HEADER3=Worm
+TEXT=Self-replicates, Spreads automatically.
+HEADER3=Ransomware
+TEXT=Encrypts data, Demands payment for access.
+HEADER3=Spyware
+TEXT=Secretly collects informations.
+
+HEADER2=Keywords
+TEXT=Malware • Virus • Worm • Ransomware • Spyware

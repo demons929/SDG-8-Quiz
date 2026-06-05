@@ -1,0 +1,26 @@
+HEADER1=Mission 4: 
+HEADER1=Why Social Engineering Works?
+AUDIO=Mission10.wav
+IMAGE=Mission10.png
+
+HEADER2=Social Engineering Priciples
+HEADER3=Authority
+TEXT=Pretending to be someone powerful.
+HEADER3=Intimidation
+TEXT=Using fear or pressure.
+HEADER3=Consensus (Social Proof)
+TEXT=Claiming others already agreed.
+HEADER3=Scarcity
+TEXT=Creating a sense of limited availability
+HEADER3=Familiarity
+TEXT=Building a fake connections.
+HEADER3=Trust
+TEXT=Developing relationships to gain informations.
+HEADER3=Urgency
+TEXT=Pressuring victions to act quickly.
+
+HEADER2=Remember
+TEXT=Social engineering exploits human trust, not technology.
+
+HEADER2=Keywords
+TEXT=Authority • Intimidation • Social Proof • Scarcity • Familiarity • Trust • Urgency
