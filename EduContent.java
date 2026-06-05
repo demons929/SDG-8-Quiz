@@ -27,7 +27,7 @@ public class EduContent extends JPanel implements Display {
         missionButtonPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
 
         for (int i = 1; i <= chapters_max; i++) {
-            String chapterName = "Mission" + i + ".txt";
+            String chapterName = "Chapters/Mission" + i + ".txt";
             JButton chapterButton = new JButton("Mission " + i);
             chapterButton.setPreferredSize(new Dimension(100, 30));
             chapterButton.addActionListener(e -> showMission(chapterName));
@@ -49,7 +49,7 @@ public class EduContent extends JPanel implements Display {
 
     public void initializeMissions(){
         for (int i = 1; i <= chapters_max; i++) {
-            String chapterName = "Mission" + i + ".txt";
+            String chapterName = "Chapters/Mission" + i + ".txt";
             File file = new File(file_path + chapterName);
 
             if (file.exists()){
@@ -93,6 +93,17 @@ public class EduContent extends JPanel implements Display {
 
                     contentPanel.add(header2);
                     contentPanel.add(Box.createVerticalStrut(10));
+                }else if(line.startsWith("HEADER3=")){
+                    JTextArea header3 = new JTextArea(line.substring(8));
+                    header3.setEditable(false);
+                    header3.setLineWrap(true);
+                    header3.setWrapStyleWord(true);
+                    header3.setOpaque(false);
+                    header3.setFont(new Font("Serif", Font.BOLD, 16));
+                    header3.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+                    contentPanel.add(header3);
+                    contentPanel.add(Box.createVerticalStrut(5));
 
                 }else if(line.startsWith("TEXT=")){
                     String text = line.substring(5);

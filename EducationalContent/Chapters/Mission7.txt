@@ -1,0 +1,22 @@
+HEADER1=Mission 7: 
+HEADER1=Phishing Attacks
+AUDIO=AudioTest.wav
+IMAGE=Mission7.png
+
+HEADER2=Phishing
+TEXT=Using digital communication to trick users into revealing sensitive informations
+
+HEADER2=Type of Phishing
+HEADER3=BEC
+TEXT=Fake business email requesting information.
+HEADER3=Spear Phishing
+TEXT=Targets specific individuals.
+HEADER3=Whaling
+TEXT=Targets executives.
+HEADER3=Vishing
+TEXT=Voice-call phising.
+HEADER3=Smishing
+TEXT=Text-message phishing.
+
+HEADER2=Keywords
+TEXT=Phishing • BEC • Spear Phishing • Whaling • Vishing • Smishing
