@@ -110,6 +110,16 @@ public class LeaderboardMain implements Leaderboard {
             public boolean isCellEditable(int row, int column) {
                 return false;
             }
+
+            // ADD THIS METHOD: Tell the table what type of data is in each column
+            @Override
+            public Class<?> getColumnClass(int columnIndex) {
+                // Assuming your badge is in the 4th column (index 3)
+                if (columnIndex == 3) {
+                    return javax.swing.Icon.class; // Tells JTable to draw this column as an image!
+                }
+                return String.class; // Default for all other columns
+            }
         };
 
         try {
@@ -128,12 +138,27 @@ public class LeaderboardMain implements Leaderboard {
                 if (i > 0 && (currentScore != previousScore || currentTimeSpent != previousTimeSpent)) {
                     rank = i + 1;
                 }
-                
+                ImageIcon badgeIcon = null;
+                String badgeName = data[2].trim();
+
+                if (badgeName.equals("Diamond")) {
+                    badgeIcon = new ImageIcon("Resources/Badge/Diamond.png");
+                } else if (badgeName.equals("Gold")) {
+                    badgeIcon = new ImageIcon("Resources/Badge/Gold.png");
+                } else if (badgeName.equals("Silver")) {
+                    badgeIcon = new ImageIcon("Resources/Badge/Silver.png");
+                } else if (badgeName.equals("Bronze")) {
+                    badgeIcon = new ImageIcon("Resources/Badge/Bronze.png");
+                } else if (badgeName.equals("Iron")) {
+                    badgeIcon = new ImageIcon("Resources/Badge/Iron.png");
+                }
+                Image scaled = badgeIcon.getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH);
+
                 model.addRow(new Object[] {
                     rank,
                     data[0].trim(),
                     data[1].trim(),
-                    data[2].trim(),
+                    new ImageIcon(scaled),  // Now properly initialized
                     data[3].trim()
                 });
 
@@ -147,6 +172,7 @@ public class LeaderboardMain implements Leaderboard {
         }
 
         JTable leaderboardTable = new JTable(model);
+        
 
         DefaultTableCellRenderer rankRenderer = new DefaultTableCellRenderer() {
             @Override
@@ -176,7 +202,7 @@ public class LeaderboardMain implements Leaderboard {
         };
 
         leaderboardTable.setFont(new Font("Arial", Font.PLAIN, 14));
-        leaderboardTable.setRowHeight(28);
+        leaderboardTable.setRowHeight(50);
         leaderboardTable.setAutoResizeMode(JTable.AUTO_RESIZE_ALL_COLUMNS);
         leaderboardTable.setDefaultRenderer(Object.class, rankRenderer);
         leaderboardTable.getTableHeader().setFont(new Font("Arial", Font.BOLD, 14));
