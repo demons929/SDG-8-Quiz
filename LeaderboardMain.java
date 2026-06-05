@@ -104,18 +104,16 @@ public class LeaderboardMain implements Leaderboard {
 
         panel.add(topPanel, BorderLayout.NORTH);
 
-        String[] columns = {"Rank", "Username", "Score", "Badge", "Time (sec)"};
+        String[] columns = { "Rank", "Username", "Score", "Time (sec)", "Badge" };
         DefaultTableModel model = new DefaultTableModel(columns, 0) {
             @Override
             public boolean isCellEditable(int row, int column) {
                 return false;
             }
 
-            // ADD THIS METHOD: Tell the table what type of data is in each column
             @Override
             public Class<?> getColumnClass(int columnIndex) {
-                // Assuming your badge is in the 4th column (index 3)
-                if (columnIndex == 3) {
+                if (columnIndex == 4) {
                     return javax.swing.Icon.class; // Tells JTable to draw this column as an image!
                 }
                 return String.class; // Default for all other columns
@@ -138,8 +136,10 @@ public class LeaderboardMain implements Leaderboard {
                 if (i > 0 && (currentScore != previousScore || currentTimeSpent != previousTimeSpent)) {
                     rank = i + 1;
                 }
+
+                // 1. Determine the correct badge image safely
                 ImageIcon badgeIcon = null;
-                String badgeName = data[2].trim();
+                String badgeName = data[2].trim(); // Removed trailing spaces for reliable matching
 
                 if (badgeName.equals("Diamond")) {
                     badgeIcon = new ImageIcon("Resources/Badge/Diamond.png");
@@ -152,14 +152,21 @@ public class LeaderboardMain implements Leaderboard {
                 } else if (badgeName.equals("Iron")) {
                     badgeIcon = new ImageIcon("Resources/Badge/Iron.png");
                 }
-                Image scaled = badgeIcon.getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH);
 
+                // 2. Scale the image safely (prevents NullPointerException)
+                Object badgeData = null;
+                if (badgeIcon != null && badgeIcon.getImage() != null) {
+                    Image scaled = badgeIcon.getImage().getScaledInstance(40, 40, Image.SCALE_SMOOTH);
+                    badgeData = new ImageIcon(scaled);
+                }
+
+                // 3. Add row with Badge at the VERY END (index 4)
                 model.addRow(new Object[] {
                     rank,
-                    data[0].trim(),
-                    data[1].trim(),
-                    new ImageIcon(scaled),  // Now properly initialized
-                    data[3].trim()
+                    data[0].trim(),        // Username (index 1)
+                    data[1].trim(),        // Score (index 2)
+                    data[3].trim(),        // Time (sec) moved to index 3
+                    badgeData              // Badge moved to index 4
                 });
 
                 previousScore = currentScore;
@@ -210,8 +217,8 @@ public class LeaderboardMain implements Leaderboard {
         leaderboardTable.getColumnModel().getColumn(0).setPreferredWidth(70);
         leaderboardTable.getColumnModel().getColumn(1).setPreferredWidth(140);
         leaderboardTable.getColumnModel().getColumn(2).setPreferredWidth(80);
-        leaderboardTable.getColumnModel().getColumn(3).setPreferredWidth(100);
-        leaderboardTable.getColumnModel().getColumn(4).setPreferredWidth(180);
+        leaderboardTable.getColumnModel().getColumn(3).setPreferredWidth(180);
+        leaderboardTable.getColumnModel().getColumn(4).setPreferredWidth(100);
 
         panel.add(new JScrollPane(leaderboardTable), BorderLayout.CENTER);
 
