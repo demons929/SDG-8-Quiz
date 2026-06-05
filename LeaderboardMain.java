@@ -148,13 +148,8 @@ public class LeaderboardMain implements Leaderboard {
                 }
 
                 Object badgeData = null;
-
-                if (badgeIcon != null) {
-                    Image scaled =
-                            badgeIcon.getImage().getScaledInstance(
-                                    40, 40,
-                                    Image.SCALE_SMOOTH);
-
+                if (badgeIcon != null && badgeIcon.getImage() != null) {
+                    Image scaled = badgeIcon.getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH);
                     badgeData = new ImageIcon(scaled);
                 }
 

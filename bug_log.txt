@@ -32,3 +32,10 @@ Issue Description: Leaderboard table displaying incorrect data, empty rows, or c
 Root Cause Analysis: The createLeaderboardRecord() method was not properly validating the array length when parsing the user.txt file. If a line had fewer than 6 fields, it caused an ArrayIndexOutOfBoundsException, resulting in empty rows or a crashed table.
 Solution Implemented: Added strict length validation checks (data.length < 6) before accessing array indices. Implemented null checks to skip invalid or incomplete records gracefully, ensuring the table only displays fully populated user data.
 Status: FIXED
+
+BUG ID: BUG-06
+Module: EducationalContent / Compression
+Issue Description: Unable to submit the project file via eleap.
+Root Cause Analysis: The size of audio and images in EducationalContent was too big.
+Solution Implemented: Compress all the audio and images.
+Status: FIXED
