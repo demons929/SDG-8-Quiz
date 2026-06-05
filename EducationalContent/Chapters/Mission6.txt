@@ -1,6 +1,6 @@
 HEADER1=Mission 6: 
 HEADER1=Technical Skills for Security Analysts
-AUDIO=AudioTest.wav
+AUDIO=Mission6.wav
 IMAGE=Mission6.png
 
 HEADER2=Programming Languages
