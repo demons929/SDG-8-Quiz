@@ -1,1 +1,26 @@
-Mission2
+HEADER1=Mission 2: 
+HEADER1=Common Cybersecurity Terminology
+AUDIO=AudioTest.wav
+IMAGE=image1.png
+TEXT=Cybersecurity is the practice of protecting networks, devices, people and data from unauthorized access or criminal exploitation.
+TEXT=Cybersecurity ensures the CIA Triad:
+- Confidentiality
+- Integrity
+- Availability
+
+HEADER2=Security Analyst
+TEXT=A security analyst (cybersecurity analyst) monitors networks and systems for security breaches and threats.Security analysts help develop strategies to secure an organization.Security analysts research information technology (IT) security trends to stay informed about potential threats.Security analysts work to prevent security incidents before they occur.
+
+HEADER2=Why Terminology Matters
+TEXT=Understanding cybersecurity terminology helps security professionals identify threats, protect organizations and respond to security incidents effectively.
+
+HEADER2=TEST
+TEXT=Understanding cybersecurity terminology helps security professionals identify threats, protect organizations and respond to security incidents effectively.
+HEADER2=Why Terminology Matters
+TEXT=Understanding cybersecurity terminology helps security professionals identify threats, protect organizations and respond to security incidents effectively.
+HEADER2=Why Terminology Matters
+TEXT=Understanding cybersecurity terminology helps security professionals identify threats, protect organizations and respond to security incidents effectively.
+HEADER2=Why Terminology Matters
+TEXT=Understanding cybersecurity terminology helps security professionals identify threats, protect organizations and respond to security incidents effectively.
+HEADER2=Why Terminology Matters
+TEXT=Understanding cybersecurity terminology helps security professionals identify threats, protect organizations and respond to security incidents effectively.
