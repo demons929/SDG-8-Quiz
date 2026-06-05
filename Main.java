@@ -1,7 +1,7 @@
 // Part: Main
 // Created by: Chan Huan Yee (103615)
 // Description: The main control of the whole apps
-// Tested by: Jacky Bong Chun Wui (104462)
+// Tested by: All members (102511, 103615, 106704, 104462)
 
 import java.awt.*;
 import javax.swing.*;

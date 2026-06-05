@@ -1,12 +1,12 @@
 //EduContent.java class
 //Author: Darren Huang Huat Yao (102511)
-//Date Created : 29/5/2026
+//Date Created : 28/5/2026
 //Description: Class for displaying educational content in the EduContent panel
 //Tested by: Chan Huan Yee (103615)
 
-import javax.swing.*;
 import java.awt.*;
 import java.io.*;
+import javax.swing.*;
 
 public class EduContent extends JPanel implements EduContentInt {
     private JPanel eduContentPanel;

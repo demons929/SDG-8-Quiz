@@ -1,4 +1,4 @@
-// Part: Leaderboard
+// Part: LeaderboardMain
 // Created by: JACKY BONG CHUN WUI (15-5-2026)
 // Description: The main function of Leaderboard
 // Tested by: Darren Huang Huat Yao (102511)
