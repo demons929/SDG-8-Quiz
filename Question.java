@@ -3,11 +3,12 @@
 // Date Created : 29/5/2026
 // Description: Parent class for different types of questions
 
+// Abstract class to represent a generic question. (Abstraction)
 public abstract class Question {
     //Attributes
     protected String questionText;   
-    protected String[] options;      
-    protected String correctAnswer;  // Single correct answer (MSQ overrides differently)
+    protected String[] options;       
+    protected String correctAnswer; 
 
     //Constructor
     public Question(String questionText, String[] options, String correctAnswer) {
@@ -28,6 +29,3 @@ public abstract class Question {
     //Abstract method: subclasses must override
     public abstract boolean checkAnswer(String userAnswer);
 }
-
-// For each class must have get and set method for each attribute.
-// Must have but not compulsory use for it.

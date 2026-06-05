@@ -3,3 +3,4 @@ john_doe|password123|Europe|70.0|Gold|73
 cyber_student|shieldy2024|Asia|70.0|Gold|73
 test_user|qwerty456|Asia|35.0|Bronze|70
 demo_account|demo789|Asia
+Winner|123|Asia|100.0|Diamond|64
